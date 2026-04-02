@@ -1,0 +1,298 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : ""
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.module",
+    "name" : "module",
+    "display_width" : null,
+    "label" : "Module",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.module.padding",
+      "name" : "padding",
+      "display_width" : null,
+      "label" : "Padding",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "styles.module.padding.desktop",
+        "name" : "desktop",
+        "display_width" : null,
+        "label" : "Desktop",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_value_regex" : null,
+          "operator" : null,
+          "access" : null,
+          "hidden_subfields" : {
+            "margin" : true
+          }
+        },
+        "type" : "spacing",
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "bottom" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      }, {
+        "id" : "styles.module.padding.mobile",
+        "name" : "mobile",
+        "display_width" : null,
+        "label" : "Mobile",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_value_regex" : null,
+          "operator" : null,
+          "access" : null,
+          "hidden_subfields" : {
+            "margin" : true
+          }
+        },
+        "type" : "spacing",
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "bottom" : {
+              "value" : 2,
+              "units" : "rem"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "bottom" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "bottom" : {
+              "value" : 2,
+              "units" : "rem"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "padding" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "bottom" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "bottom" : {
+              "value" : 2,
+              "units" : "rem"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "id" : "styles.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.text.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode?",
+      "inline_help_text" : "Check this if the text appears against a dark background.",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : false
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "module" : {
+      "padding" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "bottom" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 4,
+              "units" : "rem"
+            },
+            "bottom" : {
+              "value" : 2,
+              "units" : "rem"
+            },
+            "left" : {
+              "value" : 0,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 0,
+              "units" : "px"
+            }
+          }
+        }
+      }
+    },
+    "text" : {
+      "dark_mode" : false
+    }
+  }
+}, {
+  "id" : "9e85db95-2950-c09c-a6e3-c884f80eae38",
+  "name" : "heading_level",
+  "display_width" : null,
+  "label" : "Heading Level",
+  "required" : false,
+  "locked" : false,
+  "display" : "radio",
+  "choices" : [ [ "h1", "H1" ], [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ] ],
+  "type" : "choice",
+  "default" : "h5"
+} ]

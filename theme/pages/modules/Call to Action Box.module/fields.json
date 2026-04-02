@@ -1,0 +1,748 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : ""
+}, {
+  "id" : "eyebrow",
+  "name" : "eyebrow",
+  "display_width" : null,
+  "label" : "Eyebrow",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "",
+  "placeholder" : "",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "display_width" : null,
+  "label" : "Heading",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "",
+  "placeholder" : "",
+  "allow_new_line" : true,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : "Create A Beautiful And Professional Website For Your Restaurant In Minutes."
+}, {
+  "id" : "heading_level",
+  "name" : "heading_level",
+  "display_width" : null,
+  "label" : "Heading Level",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : true,
+  "locked" : false,
+  "display" : "select",
+  "placeholder" : "",
+  "choices" : [ [ "h1", "H1" ], [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ], [ "h6", "H6" ] ],
+  "type" : "choice",
+  "default" : "h3"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "display_width" : null,
+  "label" : "Sub-Heading",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "",
+  "placeholder" : "",
+  "allow_new_line" : true,
+  "show_emoji_picker" : false,
+  "type" : "text"
+}, {
+  "id" : "text",
+  "name" : "text",
+  "display_width" : null,
+  "label" : "Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext"
+}, {
+  "id" : "add_cta",
+  "name" : "add_cta",
+  "display_width" : null,
+  "label" : "Add CTA",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "default" : true
+}, {
+  "id" : "cta",
+  "name" : "cta",
+  "display_width" : null,
+  "label" : "CTA",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : 2,
+    "sorting_label_field" : null,
+    "default" : 1
+  },
+  "visibility" : {
+    "controlling_field" : "add_cta",
+    "controlling_value_regex" : "true",
+    "operator" : "EQUAL",
+    "access" : null,
+    "hidden_subfields" : null
+  },
+  "children" : [ {
+    "id" : "cta.color",
+    "name" : "color",
+    "display_width" : null,
+    "label" : "Color",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "primary", "Primary" ], [ "secondary", "Secondary" ], [ "text-link", "Text Link" ] ],
+    "type" : "choice",
+    "default" : "secondary"
+  }, {
+    "id" : "cta.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Get Started"
+  }, {
+    "id" : "cta.link",
+    "name" : "link",
+    "display_width" : null,
+    "label" : "Link",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : "https://www.example.com"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "color" : "secondary",
+    "text" : "Get Started",
+    "link" : {
+      "url" : {
+        "href" : "https://www.example.com"
+      }
+    }
+  } ]
+}, {
+  "id" : "cta_position",
+  "name" : "cta_position",
+  "display_width" : null,
+  "label" : "CTA Position",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : "add_cta",
+    "controlling_value_regex" : "true",
+    "operator" : "EQUAL",
+    "access" : null,
+    "hidden_subfields" : null
+  },
+  "display" : "select",
+  "placeholder" : "",
+  "choices" : [ [ "left", "Left" ], [ "right", "Right" ], [ "bottom", "Bottom" ], [ "bottom_full", "Bottom Full Width" ] ],
+  "type" : "choice",
+  "default" : "right"
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.module",
+    "name" : "module",
+    "display_width" : null,
+    "label" : "Module",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.module.border",
+      "name" : "border",
+      "display_width" : null,
+      "label" : "Border",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "styles.module.border.style",
+        "name" : "style",
+        "display_width" : null,
+        "label" : "Style",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "allow_custom_border_sides" : true,
+        "type" : "border",
+        "default" : { }
+      }, {
+        "id" : "styles.module.border.radius",
+        "name" : "radius",
+        "display_width" : null,
+        "label" : "Radius",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "type" : "number"
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "style" : { }
+      }
+    }, {
+      "id" : "styles.module.background",
+      "name" : "background",
+      "display_width" : null,
+      "label" : "Background",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "bg_type",
+        "name" : "bg_type",
+        "display_width" : null,
+        "label" : "Background Type",
+        "help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "display" : "select",
+        "placeholder" : "",
+        "choices" : [ [ "color", "Color" ], [ "gradient", "Gradient" ], [ "image", "Image" ] ],
+        "type" : "choice",
+        "default" : "image"
+      }, {
+        "id" : "styles.module.background.bg_color",
+        "name" : "bg_color",
+        "display_width" : null,
+        "label" : "Background Color",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "bg_type",
+          "controlling_value_regex" : "color",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "type" : "color",
+        "default" : {
+          "color" : "#b43007",
+          "opacity" : 100
+        }
+      }, {
+        "id" : "styles.module.background.bg_gradient",
+        "name" : "bg_gradient",
+        "display_width" : null,
+        "label" : "Background Gradient",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "bg_type",
+          "controlling_value_regex" : "gradient",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "type" : "gradient",
+        "default" : {
+          "colors" : [ {
+            "color" : {
+              "r" : 0,
+              "g" : 0,
+              "b" : 0,
+              "a" : 1
+            }
+          }, {
+            "color" : {
+              "r" : 255,
+              "g" : 255,
+              "b" : 255,
+              "a" : 1
+            }
+          } ],
+          "side_or_corner" : {
+            "verticalSide" : "BOTTOM",
+            "horizontalSide" : null
+          }
+        }
+      }, {
+        "id" : "styles.module.background.bg_image",
+        "name" : "bg_image",
+        "display_width" : null,
+        "label" : "Background Image",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "bg_type",
+          "controlling_value_regex" : "image",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "type" : "backgroundimage",
+        "default" : {
+          "background_position" : "MIDDLE_CENTER",
+          "background_size" : "cover",
+          "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "bg_type" : "image",
+        "bg_color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "bg_gradient" : {
+          "colors" : [ {
+            "color" : {
+              "r" : 0,
+              "g" : 0,
+              "b" : 0,
+              "a" : 1
+            }
+          }, {
+            "color" : {
+              "r" : 255,
+              "g" : 255,
+              "b" : 255,
+              "a" : 1
+            }
+          } ],
+          "side_or_corner" : {
+            "verticalSide" : "BOTTOM",
+            "horizontalSide" : null
+          }
+        },
+        "bg_image" : {
+          "background_position" : "MIDDLE_CENTER",
+          "background_size" : "cover",
+          "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+        }
+      }
+    }, {
+      "id" : "styles.module.padding",
+      "name" : "padding",
+      "display_width" : null,
+      "label" : "Padding",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "styles.module.padding.desktop",
+        "name" : "desktop",
+        "display_width" : null,
+        "label" : "Desktop",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_value_regex" : null,
+          "operator" : "NOT_EMPTY",
+          "access" : null,
+          "hidden_subfields" : {
+            "margin" : true
+          }
+        },
+        "type" : "spacing",
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 40,
+              "units" : "px"
+            }
+          }
+        }
+      }, {
+        "id" : "styles.module.padding.mobile",
+        "name" : "mobile",
+        "display_width" : null,
+        "label" : "Mobile",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : null,
+          "controlling_value_regex" : null,
+          "operator" : "NOT_EMPTY",
+          "access" : null,
+          "hidden_subfields" : {
+            "margin" : true
+          }
+        },
+        "type" : "spacing",
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 20,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 20,
+              "units" : "px"
+            }
+          }
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 40,
+              "units" : "px"
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 20,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 20,
+              "units" : "px"
+            }
+          }
+        }
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "border" : {
+        "style" : { }
+      },
+      "background" : {
+        "bg_type" : "image",
+        "bg_color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "bg_gradient" : {
+          "colors" : [ {
+            "color" : {
+              "r" : 0,
+              "g" : 0,
+              "b" : 0,
+              "a" : 1
+            }
+          }, {
+            "color" : {
+              "r" : 255,
+              "g" : 255,
+              "b" : 255,
+              "a" : 1
+            }
+          } ],
+          "side_or_corner" : {
+            "verticalSide" : "BOTTOM",
+            "horizontalSide" : null
+          }
+        },
+        "bg_image" : {
+          "background_position" : "MIDDLE_CENTER",
+          "background_size" : "cover",
+          "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+        }
+      },
+      "padding" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 40,
+              "units" : "px"
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 20,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 20,
+              "units" : "px"
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "id" : "styles.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.text.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode?",
+      "inline_help_text" : "Check if the text appears against a dark background.",
+      "required" : false,
+      "locked" : false,
+      "display" : "toggle",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "styles.text.alignment",
+      "name" : "alignment",
+      "display_width" : null,
+      "label" : "Alignment",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "left"
+    }, {
+      "id" : "styles.text.mobile_alignment",
+      "name" : "mobile_alignment",
+      "display_width" : null,
+      "label" : "Mobile Text Alignment",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "center"
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : true,
+      "alignment" : "left",
+      "mobile_alignment" : "center"
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "module" : {
+      "border" : {
+        "style" : { }
+      },
+      "background" : {
+        "bg_type" : "image",
+        "bg_color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "bg_gradient" : {
+          "colors" : [ {
+            "color" : {
+              "r" : 0,
+              "g" : 0,
+              "b" : 0,
+              "a" : 1
+            }
+          }, {
+            "color" : {
+              "r" : 255,
+              "g" : 255,
+              "b" : 255,
+              "a" : 1
+            }
+          } ],
+          "side_or_corner" : {
+            "verticalSide" : "BOTTOM",
+            "horizontalSide" : null
+          }
+        },
+        "bg_image" : {
+          "background_position" : "MIDDLE_CENTER",
+          "background_size" : "cover",
+          "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+        }
+      },
+      "padding" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 40,
+              "units" : "px"
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 40,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : 20,
+              "units" : "px"
+            },
+            "right" : {
+              "value" : 20,
+              "units" : "px"
+            }
+          }
+        }
+      }
+    },
+    "text" : {
+      "dark_mode" : true,
+      "alignment" : "left",
+      "mobile_alignment" : "center"
+    }
+  }
+} ]

@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.progress-container{position:fixed;z-index:100;width:4px;height:100%}.progress-container .progress-bar{width:var(--progress-height,4px);background-color:var(--progress-color,var(--accent-color))}.hs-inline-edit .progress-container{position:static}

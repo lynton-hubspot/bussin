@@ -1,0 +1,475 @@
+[ {
+  "id" : "socials",
+  "name" : "socials",
+  "display_width" : null,
+  "label" : "Socials",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : "platform",
+    "default" : 3
+  },
+  "children" : [
+    {
+      "id": "platform",
+      "name": "platform",
+      "label": "Platform",
+      "required": true,
+      "display": "select",
+      "choices": [
+        [
+          "blog",
+          "Blog"
+        ],
+        [
+          "discord",
+          "Discord"
+        ],
+        [
+          "facebook",
+          "Facebook"
+        ],
+        [
+          "instagram",
+          "Instagram"
+        ],
+        [
+          "linkedin",
+          "LinkedIn"
+        ],
+        [
+          "pinterest",
+          "Pinterest"
+        ],
+        [
+          "reddit",
+          "Reddit"
+        ],
+        [
+          "tiktok",
+          "Tiktok"
+        ],
+        [
+          "youtube",
+          "YouTube"
+        ],
+        [
+          "twitter",
+          "X"
+        ],
+        [
+          "wechat",
+          "WeChat"
+        ],
+        [
+          "weibo",
+          "Weibo"
+        ],
+        [
+          "whatsapp",
+          "WhatsApp"
+        ],
+        [
+          "other",
+          "Other"
+        ]
+      ],
+      "type": "choice",
+      "default": "facebook"
+    },
+    {
+      "name": "icon_type",
+      "label": "Icon Type",
+      "required": false,
+      "locked": false,
+      "display": "select",
+      "inline_help_text": "<strong>Note:</strong> Icon color settings will not effect custom images.",
+      "help_text": "",
+      "choices": [
+        [
+          "fontawesome",
+          "Fontawesome"
+        ],
+        [
+          "custom_image",
+          "Custom Image"
+        ]
+      ],
+      "type": "choice",
+      "placeholder": "",
+      "default": "fontawesome",
+      "visibility": {
+        "controlling_field_path": "socials.platform",
+        "controlling_value_regex": "other",
+        "operator": "EQUAL"
+      }
+    },
+    {
+      "name": "image_icon",
+      "label": "Icon",
+      "required": false,
+      "locked": false,
+      "inline_help_text": "",
+      "help_text": "",
+      "responsive": false,
+      "resizable": false,
+      "show_loading" : false,
+      "type": "image",
+      "default": {
+        "size_type" : "auto",
+        "src": "",
+        "alt": null,
+        "loading": "disabled"
+      },
+      "visibility_rules": "ADVANCED",
+      "advanced_visibility": {
+        "boolean_operator": "AND",
+        "criteria": [
+          {
+            "controlling_field_path": "socials.platform",
+            "controlling_value_regex": "other",
+            "operator": "EQUAL"
+          },
+          {
+            "controlling_field_path": "socials.icon_type",
+            "controlling_value_regex": "custom_image",
+            "operator": "EQUAL"
+          }
+        ]
+      }
+    },
+    {
+      "name": "icon",
+      "label": "Icon",
+      "required": false,
+      "locked": false,
+      "inline_help_text": "",
+      "help_text": "",
+      "type": "icon",
+      "default": {
+        "name": "tumblr",
+        "unicode": "f173",
+        "type": "REGULAR"
+      },
+      "visibility_rules": "ADVANCED",
+      "advanced_visibility": {
+        "boolean_operator": "AND",
+        "criteria": [
+          {
+            "controlling_field_path": "socials.platform",
+            "controlling_value_regex": "other",
+            "operator": "EQUAL"
+          },
+          {
+            "controlling_field_path": "socials.icon_type",
+            "controlling_value_regex": "fontawesome",
+            "operator": "EQUAL"
+          }
+        ]
+      }
+    },
+    {
+    "id" : "socials.link",
+    "name" : "link",
+    "display_width" : null,
+    "label" : "Link",
+    "required" : true,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL" ],
+    "type" : "url",
+    "default" : {
+      "type" : "EXTERNAL",
+      "href" : "https://www.facebook.com"
+    }
+  }, {
+    "id" : "socials.aria",
+    "name" : "aria",
+    "display_width" : null,
+    "label" : "Link Title",
+    "help_text" : "Accessible text to let screen reader users know where the link leads.",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Visit us on Facebook"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "platform" : "facebook",
+    "link" : {
+      "href" : "https://facebook.com"
+    },
+    "aria" : "Visit us on Facebook"
+  }, {
+    "platform" : "twitter",
+    "link" : {
+      "href" : "https://twitter.com"
+    },
+    "aria" : "Visit us on Twitter"
+  }, {
+    "platform" : "linkedin",
+    "link" : {
+      "href" : "https://linkedin.com"
+    },
+    "aria" : "Visit us on LinkedIn"
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [
+    {
+    "id" : "841ce87b-5776-b62e-1054-a7e804b3dd0c",
+    "name" : "direction",
+    "display_width" : null,
+    "label" : "Direction",
+    "required" : false,
+    "locked" : false,
+    "display" : "radio",
+    "choices" : [ [ "vertical", "Vertical" ], [ "horizontal", "Horizontal" ] ],
+    "type" : "choice",
+    "default" : "vertical"
+  }, {
+    "id" : "enclose",
+    "name" : "enclose",
+    "display_width" : null,
+    "label" : "Enclose Icons?",
+    "help_text" : "Adds a background and padding around the icons.",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : true
+  }, {
+    "id" : "styles.color",
+    "name" : "color",
+    "display_width" : null,
+    "label" : "Color",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_value_regex" : null,
+      "operator" : null,
+      "access" : null,
+      "hidden_subfields" : {
+        "opacity" : true
+      }
+    },
+    "type" : "color",
+    "default" : {
+      "color" : null,
+      "opacity" : null
+    }
+  }, {
+    "id" : "styles.hover_color",
+    "name" : "hover_color",
+    "display_width" : null,
+    "label" : "Hover Color",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : null,
+      "controlling_value_regex" : null,
+      "operator" : null,
+      "access" : null,
+      "hidden_subfields" : {
+        "opacity" : true
+      }
+    },
+    "type" : "color",
+    "default" : {
+      "color" : null,
+      "opacity" : null
+    }
+  }, {
+    "id" : "styles.bg_color",
+    "name" : "bg_color",
+    "display_width" : null,
+    "label" : "Background Color",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "enclose",
+      "controlling_value_regex" : "true",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : {
+        "opacity" : true
+      }
+    },
+    "type" : "color",
+    "default" : {
+      "color" : null,
+      "opacity" : null
+    }
+  }, {
+    "id" : "styles.bg_hover_color",
+    "name" : "bg_hover_color",
+    "display_width" : null,
+    "label" : "Background Hover Color",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "enclose",
+      "controlling_value_regex" : "true",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : {
+        "opacity" : true
+      }
+    },
+    "type" : "color",
+    "default" : {
+      "color" : null,
+      "opacity" : null
+    }
+  }, {
+    "id" : "styles.border",
+    "name" : "border",
+    "display_width" : null,
+    "label" : "Border",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "enclose",
+      "controlling_value_regex" : "true",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "children" : [ {
+      "id" : "styles.border.style",
+      "name" : "style",
+      "display_width" : null,
+      "label" : "Style",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "allow_custom_border_sides" : false,
+      "type" : "border",
+      "default" : { }
+    }, {
+      "id" : "styles.border.hover_color",
+      "name" : "hover_color",
+      "display_width" : null,
+      "label" : "Hover Color",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "visibility" : {
+        "controlling_field" : null,
+        "controlling_value_regex" : null,
+        "operator" : null,
+        "access" : null,
+        "hidden_subfields" : {
+          "opacity" : true
+        }
+      },
+      "type" : "color",
+      "default" : {
+        "color" : null,
+        "opacity" : null
+      }
+    }, {
+      "id" : "styles.border.radius",
+      "name" : "radius",
+      "display_width" : null,
+      "label" : "Radius",
+      "required" : false,
+      "locked" : false,
+      "display" : "number",
+      "step" : 1,
+      "suffix" : "px",
+      "type" : "number"
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "style" : { },
+      "hover_color" : {
+        "color" : null,
+        "opacity" : null
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "enclose" : true,
+    "color" : {
+      "color" : null,
+      "opacity" : null
+    },
+    "hover_color" : {
+      "color" : null,
+      "opacity" : null
+    },
+    "bg_color" : {
+      "color" : null,
+      "opacity" : null
+    },
+    "bg_hover_color" : {
+      "color" : null,
+      "opacity" : null
+    },
+    "border" : {
+      "style" : { },
+      "hover_color" : {
+        "color" : null,
+        "opacity" : null
+      }
+    },
+    "direction" : "vertical"
+  }
+}, {
+  "id" : "e16ef819-7902-d731-0412-66a8f0f27229",
+  "name" : "social_label",
+  "display_width" : null,
+  "label" : "Social Label",
+  "inline_help_text" : "Label text for social follow",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : "FOLLOW US"
+}, {
+  "id" : "960b56ec-82f6-f9df-7f65-423a04a135b1",
+  "name" : "label_height",
+  "display_width" : null,
+  "label" : "Label Height",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "max" : 300,
+  "step" : 1,
+  "type" : "number",
+  "default" : 160
+} ]

@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "inline_help_text" : "Single column hero with option to add text with an image, form, or video below it. <strong>Set this module's section's Content Alignment to Full Width</strong>",
+  "icon" : "../../../assets/icons/modules/hero.svg",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 78000462491,
+  "label" : "Hero Section",
+  "is_available_for_new_content" : true
+}

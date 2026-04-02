@@ -1,0 +1,89 @@
+.theme-form {
+  &--button {
+    &-left {
+      .hs-button {
+        margin-right: auto;
+      }
+    }
+
+    &-center {
+      .hs-button {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    &-right {
+      .hs-button {
+        margin-left: auto;
+      }
+    }
+
+    &-full {
+      .hs-submit,
+      .actions,
+      .hs-button {
+        width: 100%;
+      }
+    }
+
+    &-single {
+      form {
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+
+        @include bp(mobile) {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+        }
+
+        .hs-form-field {
+          flex-grow: 1;
+
+          .hs-input {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+          }
+
+          &.hs_recaptcha {
+            width: 100%;
+
+            @include bp(mobile) {
+              margin-top: 15px;
+              margin-left: 0;
+              order: 1000;
+
+              .grecaptcha-badge {
+                margin-left: auto;
+                margin-right: auto;
+              }
+            }
+          }
+        }
+
+        .hs-button {
+          margin-top: 0;
+          height: var(--input-height);
+          padding-top: 0;
+          padding-bottom: 0;
+
+          @include bp(mobile) {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+          }
+
+          @include bp(mobile, true) {
+            width: 100%;
+            border-radius: var(--field-radius);
+          }
+        }
+
+        .hs_error_rollup {
+          display: none !important;
+        }
+      }
+    }
+  }
+}

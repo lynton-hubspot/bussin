@@ -1,0 +1,9 @@
+.custom-blog-listing {
+  &-author,
+  &-tag {
+    .filters,
+    .resource-listing__heading {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,410 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : ""
+}, {
+  "id" : "eyebrow",
+  "name" : "eyebrow",
+  "display_width" : null,
+  "label" : "Eyebrow",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "",
+  "placeholder" : "",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : "OUR MISSION"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "display_width" : null,
+  "label" : "Heading",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "",
+  "placeholder" : "",
+  "allow_new_line" : true,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : "Bussin' is a Versatile and Easy-To-Use Theme"
+}, {
+  "id" : "heading_level",
+  "name" : "heading_level",
+  "display_width" : null,
+  "label" : "Heading Level",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "display" : "select",
+  "placeholder" : "",
+  "choices" : [ [ "h1", "H1" ], [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ], [ "h6", "H6" ] ],
+  "type" : "choice",
+  "default" : "h2"
+}, {
+  "id" : "38aaee3d-ae38-761f-c657-7bb63f8a252e",
+  "name" : "subheading_optional",
+  "display_width" : null,
+  "label" : "Sub-Heading (Alternative)",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "",
+  "placeholder" : "",
+  "allow_new_line" : true,
+  "show_emoji_picker" : false,
+  "type" : "text"
+}, {
+  "id" : "subheading",
+  "name" : "subheading",
+  "display_width" : null,
+  "label" : "Sub-Heading",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "",
+  "placeholder" : "",
+  "allow_new_line" : true,
+  "show_emoji_picker" : false,
+  "type" : "text"
+}, {
+  "id" : "text",
+  "name" : "text",
+  "display_width" : null,
+  "label" : "Text",
+  "required" : false,
+  "locked" : false,
+  "type" : "richtext",
+  "default" : "<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Donec nec justo eget felis facilisis fermentum. <a href=\"https://www.example.com\">Aenean dignissim</a> pellentesque felis.</p><p>Morbi in sem quis dui placerat ornare. Pellentesque odio nisi, euismod pharetra a, ultricies in, diam. Sed arcu. Cras consequat.</p><ul><li><strong>Benefit Lorem</strong></li><li><strong>Benefit Lorem</strong></li><li><strong>Benefit Lorem</strong></li><li><strong>Benefit Lorem</strong></li></ul>"
+}, {
+  "id" : "add_cta",
+  "name" : "add_cta",
+  "display_width" : null,
+  "label" : "Add CTA",
+  "required" : false,
+  "locked" : false,
+  "display" : "checkbox",
+  "type" : "boolean",
+  "default" : false
+}, {
+  "id" : "cta",
+  "name" : "cta",
+  "display_width" : null,
+  "label" : "CTA",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : 2,
+    "sorting_label_field" : null,
+    "default" : 1
+  },
+  "visibility" : {
+    "controlling_field" : "add_cta",
+    "controlling_value_regex" : "true",
+    "operator" : "EQUAL",
+    "access" : null,
+    "hidden_subfields" : null
+  },
+  "children" : [ {
+    "id" : "cta.color",
+    "name" : "color",
+    "display_width" : null,
+    "label" : "Color",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "primary", "Primary" ], [ "secondary", "Secondary" ], [ "text-link", "Text Link" ] ],
+    "type" : "choice",
+    "default" : "secondary"
+  }, {
+    "id" : "cta.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Get Started"
+  }, {
+    "id" : "cta.link",
+    "name" : "link",
+    "display_width" : null,
+    "label" : "Link",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+    "show_advanced_rel_options" : false,
+    "type" : "link",
+    "default" : {
+      "url" : {
+        "content_id" : null,
+        "type" : "EXTERNAL",
+        "href" : "https://www.example.com"
+      },
+      "open_in_new_tab" : false,
+      "no_follow" : false
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "color" : "primary",
+    "text" : "Learn More",
+    "link" : {
+      "url" : {
+        "href" : "https://www.example.com"
+      }
+    }
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.text.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode?",
+      "help_text" : "Check this if the text appears against a dark background.",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "styles.text.alignment",
+      "name" : "alignment",
+      "display_width" : null,
+      "label" : "Text Alignment",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "left"
+    }, {
+      "id" : "styles.text.lists",
+      "name" : "lists",
+      "display_width" : null,
+      "label" : "Lists",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "lists.columns",
+        "name" : "columns",
+        "display_width" : null,
+        "label" : "Columned List",
+        "help_text" : "Split lists into two columns.",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      }, {
+        "id" : "lists.spacing",
+        "name" : "spacing",
+        "display_width" : null,
+        "label" : "Space between list items",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number"
+      }, {
+        "id" : "lists.type",
+        "name" : "type",
+        "display_width" : null,
+        "label" : "Bullet Type",
+        "help_text" : "Change the bullet design for unordered lists (ul).",
+        "required" : false,
+        "locked" : false,
+        "display" : "select",
+        "placeholder" : "",
+        "choices" : [ [ "25CF", "Disc" ], [ "25CB", "Circle" ], [ "25A0", "Square" ], [ "image", "Image" ], [ "fontawesome", "FontAwesome Icon" ] ],
+        "type" : "choice"
+      }, {
+        "id" : "lists.icon",
+        "name" : "icon",
+        "display_width" : null,
+        "label" : "Bullet Icon",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "lists.type",
+          "controlling_value_regex" : "fontawesome",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "icon_set" : "fontawesome-5.0.10",
+        "type" : "icon",
+        "default" : { }
+      }, {
+        "id" : "lists.color",
+        "name" : "color",
+        "display_width" : null,
+        "label" : "Bullet Color",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "lists.type",
+          "controlling_value_regex" : "image",
+          "operator" : "NOT_EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "type" : "color",
+        "default" : {
+          "color" : null,
+          "opacity" : 100
+        }
+      }, {
+        "id" : "lists.image",
+        "name" : "image",
+        "display_width" : null,
+        "label" : "Bullet Image",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "lists.type",
+          "controlling_value_regex" : "image",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "responsive" : false,
+        "resizable" : true,
+        "show_loading" : false,
+        "type" : "image",
+        "default" : {
+          "src" : "",
+          "alt" : null,
+          "loading" : "disabled",
+          "width" : 32,
+          "height" : 32
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "columns" : false,
+        "icon" : { },
+        "color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "image" : {
+          "src" : "",
+          "alt" : null,
+          "loading" : "disabled",
+          "width" : 32,
+          "height" : 32
+        }
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : false,
+      "alignment" : "left",
+      "lists" : {
+        "columns" : false,
+        "icon" : { },
+        "color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "image" : {
+          "src" : "",
+          "alt" : null,
+          "loading" : "disabled",
+          "width" : 32,
+          "height" : 32
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "text" : {
+      "dark_mode" : false,
+      "alignment" : "left",
+      "lists" : {
+        "columns" : false,
+        "icon" : { },
+        "color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "image" : {
+          "src" : "",
+          "alt" : null,
+          "loading" : "disabled",
+          "width" : 32,
+          "height" : 32
+        }
+      }
+    }
+  }
+} ]

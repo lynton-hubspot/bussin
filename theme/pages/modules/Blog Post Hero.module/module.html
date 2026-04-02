@@ -1,0 +1,61 @@
+{% import '../../macros/modules.html' as modules %}
+
+{% set classes = "hero-blog-post" %}
+
+{% call modules.module_wrapper(module, classes, settings = module.styles.module, overlap = false) %}
+  <div class="hero-blog-post__content text--{{ module.styles.text.alignment }}">
+    {% if module.hero_content is containing "back_link" %}
+      <a href="{{ blog.absolute_url }}" class="hero-blog-post__back button button--link">{{ module.strings.back_link_text }}</a>
+    {% endif %}
+
+    {% set post_info = [] %}
+
+    {% if module.hero_content is containing "tag" %}
+      <div class="eyebrow">
+        {% if module.show_all_tags %}
+          {% for tag in content.topic_list %}
+            {% set tag_link = blog.absolute_url + "/topic/" + tag.slug %}
+            {% set tag_html = "<a href='" + tag_link + "'>" + tag.name + "</a>" %}
+              {{ tag_html }}{% if not loop.last %} | {% endif %}
+          {% endfor %}
+        {% else %}
+          {% set tag = content.topic_list[0] %}
+          {% set tag_link = blog.absolute_url + "/topic/" + tag.slug %}
+          {% set tag_html = "<a href='" + tag_link + "'>" + tag.name + "</a>" %}
+          {% do post_info.append(tag_html) %}
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if module.hero_content is containing "author" %}
+      {% set author_text = module.strings.author_text + " " if module.strings.author_text else "" %}
+      {% do post_info.append(author_text + content.blog_author.display_name) %}
+    {% endif %}
+
+    {% if module.hero_content is containing "date" %}
+      {% do post_info.append(content.publish_date_localized) %}
+    {% endif %}
+
+    {% if module.hero_content is containing "read_time" %}
+      {% set read_time = content.post_body|wordcount|divide(300) %}
+      {% set read_time_text = " " + module.strings.read_time_text if module.strings.read_time_text else "" %}
+      {% do post_info.append(read_time + read_time_text) %}
+    {% endif %}
+    
+    <h1>{{ content.name }}</h1>
+
+    <p>
+      {% for item in post_info %}
+        {{ item }}{% if not loop.last %} | {% endif %}
+      {% endfor %}
+    </p>
+  </div>
+
+  {% if module.hero_content is containing "featured_image" %}
+    <div class="hero-blog-post__media">
+      {% if module.styles.image.image_width == 'contained' %}<div class="container">{% endif %}
+        {{ fields.image_field(content.featured_image) }}
+      {% if module.styles.image.image_width == 'contained' %}</div>{% endif %}
+    </div>
+  {% endif %}
+{% endcall %}

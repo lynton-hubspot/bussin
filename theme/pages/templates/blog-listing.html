@@ -1,0 +1,91 @@
+<!--
+  templateType: blog_listing
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/blog-listing.png
+  label: "Blog Listing"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% if blog_author %}
+  {% set template_body_classes  = 'custom-blog-listing-author' %}
+{% endif %}
+{% if tag %}
+  {% set template_body_classes  = 'custom-blog-listing-tag' %}
+{% endif %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top", no_wrapper=true %}
+{% endblock %}
+
+{% block body %}
+
+  {% if blog_author %}
+    {% dnd_area "author_hero" %}
+      {% dnd_section
+        background_color="{{ theme.global.colors.background_light.color }}",
+        margin={
+          'default': {'bottom': 100 },
+          'mobile': {'bottom': 50 }
+        }
+      %}
+        {% dnd_column %}
+          {% dnd_row %}
+            {% dnd_module path="../modules/Blog Author"
+            %}{% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+    {% end_dnd_area %}
+  {% endif %}
+  
+  {% if !blog_author && !tag %}
+    {% dnd_area "main_hero" %}
+      {% dnd_section full_width=true %}
+        {% dnd_column %}
+          {% dnd_row %}
+            {% dnd_module path="../modules/Blog Listing Featured Posts" %}
+            {% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+    {% end_dnd_area %}
+  {% endif %}
+  
+  {% if tag %}
+    {% dnd_area "tag_hero" %}
+      {% dnd_section
+        background_color="{{ theme.global.colors.background_light.color }}",
+        padding={'top': 50, 'bottom': 50},
+        margin={
+          'default': {'bottom': 100 },
+          'mobile': {'bottom': 50 }
+        }
+      %}
+        {% dnd_column %}
+          {% dnd_row %}
+            {% dnd_module path="../modules/Theme Rich Text",
+              eyebrow="",
+              heading="{{ contents_topics|selectattr('slug', 'equalto', tag)|map(attribute='name')|join() }}",
+              subheading="",
+              text=""
+            %}{% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+    {% end_dnd_area %}
+  {% endif %}
+
+  {% dnd_area "post_listing" %}
+    {% dnd_section padding={'top':60, 'bottom': 100} %}
+      {% dnd_module path="../modules/Blog Listing" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/footer-locations.html' %}
+    {% include_dnd_partial path='../sections/footer-form.html' %}
+  {% end_dnd_area %}
+
+{% endblock %}

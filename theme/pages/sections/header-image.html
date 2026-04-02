@@ -1,0 +1,42 @@
+<!--
+  templateType: section
+  label: Section Header with Image
+  description: "Section heading with image and offset background."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/header-image.png
+-->
+
+{% dnd_section
+  padding={'top': 100, 'bottom': 200},
+  margin={'bottom': -100},
+  background_image={
+    'backgroundPosition': 'BOTTOM_LEFT',
+    'backgroundSize': 'auto',
+    "imageUrl": get_asset_url('../../assets/images/kitchen-bkgrd-img-2.png')
+  }
+%}
+{% dnd_column %}
+  {% dnd_row %}
+    {% dnd_module path="../modules/Theme Rich Text",
+                  eyebrow="",
+                  heading="The Kitchen",
+                  heading_level="h2",
+                  text="<p>&nbsp;<br></p>",
+                  styles={
+                    'text':{
+                      'alignment':'center'
+                    }
+                  }
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_row %}
+  {% dnd_row %}
+    {% dnd_module path="../modules/Theme Image",
+                  image={
+                    'src': "{{ get_asset_url('../../assets/images/kitchen-img.jpg') }}"
+                  }
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_row %}
+{% end_dnd_column %}
+{% end_dnd_section %}

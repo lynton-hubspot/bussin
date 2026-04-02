@@ -1,0 +1,29 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/components.html' as components %}
+
+{#% set classes = utility.set_classes([
+  {
+    "class": "vertical-align--"~module.layout.vertical_alignment,
+    "setting": module.layout.vertical_alignment
+  },
+  {
+    "class": "placement--"~module.layout.placement,
+    "setting": module.layout.placement
+  },
+  {
+    "class": "placement-mobile--"~module.layout.mobile_placement,
+    "setting": module.layout.mobile_placement
+  }
+]) %#}
+
+{% set image_width = 'span'~module.layout.column_distribution %}
+{% set width_cal = 12 - module.layout.column_distribution %}
+{% set copy_width = 'span'~width_cal %}
+
+{% call modules.module_wrapper(module, 'row-fluid' ~ " vertical-align--"~module.layout.vertical_alignment ~ " placement--"~module.layout.placement ~ " placement-mobile--"~module.layout.mobile_placement) %}
+  <div class="theme-image widget-span {{ image_width }}">
+    {{ fields.image_field(module.image.image, args={animation: module.styles.image.animation}) }}
+  </div>
+
+  {{ modules.theme_text(module.text, module.styles.text, "widget-span " ~ copy_width) }}
+{% endcall %}

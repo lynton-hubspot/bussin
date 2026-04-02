@@ -1,0 +1,58 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/about.png
+  label: "About"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+
+    {% include_dnd_partial path='../sections/hero-offset-decor.html' %}
+
+    {% dnd_section max_width=700,
+      padding={'bottom':100}
+    %}
+      {% dnd_module path='../modules/Theme Rich Text',
+                    padding={'top':50},
+                    eyebrow='',
+                    heading='',
+                    subheading_optional='Founded in 2007, dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed voluptua.',
+                    subheading='',
+                    text='<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.</p>'
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module path='../modules/Staggered Images' %}
+      {% end_dnd_module %}
+    {% end_dnd_section%}
+
+    {% dnd_section max_width=740, padding={'bottom':30} %}
+      {% dnd_module path='../modules/Theme Rich Text',
+                    eyebrow='',
+                    heading='',
+                    text='<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum.</p>'
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/two-col-image-right.html' %}
+    {% include_dnd_partial path='../sections/testimonial-slider.html'
+      padding={
+        'default': {'top': 100},
+        'mobile': {'top': 50}
+      } %}
+
+    {% include_dnd_partial path='../sections/footer-locations.html' %}
+    {% include_dnd_partial path='../sections/footer-form.html' %}
+  {% end_dnd_area %}
+{% endblock %}

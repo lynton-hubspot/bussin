@@ -1,0 +1,23 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+  {%- call components.styles([module.label_height]) -%}
+    .social-media__follow {
+      {{ fields.variable(module.label_height, module.label_height + "px", "label-height") }}
+    }
+  {%- endcall -%}
+
+{% if module.socials|count > 0 %}
+  <div class="social-media__follow">
+    {% if module.social_label %}
+      <div class="social-media__wrapper {{ module.styles.direction }}">
+        <span class="social-media__label">{{ module.social_label }}</span>
+    {% endif %}
+      {% call modules.module_wrapper(module, "social-wrapper") %}
+        {{ modules.socials(module.socials, "social-media", module.styles) }}
+      {% endcall %}
+    {% if module.social_label %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

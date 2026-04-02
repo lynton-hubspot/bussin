@@ -1,0 +1,42 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.layout.items_per_row,module.styles.layout.horizontal_gutter,module.styles.layout.vertical_gutter]) -%}
+  @media (min-width:580px) {
+    .menu__items {
+      grid-gap: {{ module.styles.layout.horizontal_gutter }}px {{ module.styles.layout.vertical_gutter }}px;
+    }
+  }
+  @media (min-width:1024px) {
+    .menu__items {
+      grid-template-columns: repeat({{ module.styles.layout.items_per_row }}, minmax(0, 1fr));
+    }
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, 'menu__wrapper') %}
+  {% for section in module.menu_sections %}
+    <div class="menu__section" id="{{ section.menu_section_id }}">
+      <{{ module.styles.text.section_heading_level if module.styles.text.section_heading_level else 'h2' }}>
+        {{ section.heading }}
+      </{{ module.styles.text.section_heading_level if module.styles.text.section_heading_level else 'h2' }}>
+      <div class="menu__items">
+        {% for item in section.items %}
+          <div class="menu__item">
+            <div class="menu__item--title">
+              <{{ module.styles.text.item_heading_level if module.styles.text.item_heading_level else 'h3' }}>
+                {{ item.item_label }}
+              </{{ module.styles.text.item_heading_level if module.styles.text.item_heading_level else 'h3' }}>
+              <{{ module.styles.text.item_heading_level if module.styles.text.item_heading_level else 'h3' }}>
+                {{ item.price }}
+              </{{ module.styles.text.item_heading_level if module.styles.text.item_heading_level else 'h3' }}>
+            </div>
+            <div class="menu__item--description subheading">
+              {{ item.description }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+{% endcall %}

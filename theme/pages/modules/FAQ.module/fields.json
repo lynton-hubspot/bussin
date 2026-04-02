@@ -1,0 +1,291 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "display_width" : null,
+  "label" : "Heading",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "heading.eyebrow",
+    "name" : "eyebrow",
+    "display_width" : null,
+    "label" : "Eyebrow",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text"
+  }, {
+    "id" : "heading.heading",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : true,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Frequently Asked Questions"
+  }, {
+    "id" : "heading.heading_level",
+    "name" : "heading_level",
+    "display_width" : null,
+    "label" : "Heading Level",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "h1", "H1" ], [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ], [ "h6", "H6" ] ],
+    "type" : "choice",
+    "default" : "h2"
+  }, {
+    "id" : "heading.subheading",
+    "name" : "subheading",
+    "display_width" : null,
+    "label" : "Sub-Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : true,
+    "show_emoji_picker" : false,
+    "type" : "text"
+  }, {
+    "id" : "heading.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "heading" : "Frequently Asked Questions",
+    "heading_level" : "h2"
+  }
+}, {
+  "id" : "questions",
+  "name" : "questions",
+  "display_width" : null,
+  "label" : "Questions",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : "quote",
+    "default" : 5
+  },
+  "children" : [ {
+    "id" : "questions.title",
+    "name" : "question",
+    "display_width" : null,
+    "label" : "Question",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Do you have other locations?"
+  }, {
+    "id" : "questions.answer",
+    "name" : "answer",
+    "display_width" : null,
+    "label" : "Answer",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "default" : "Lorem ipsum <a href=\"#\" rel=\"noopener\">dolor sit</a> amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "question" : "Do you have other locations?",
+    "answer" : "Lorem ipsum <a href=\"#\" rel=\"noopener\">dolor sit</a> amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore."
+  }, {
+    "question" : "Do you have locally sourced and organic ingredients?",
+    "answer" : "Lorem ipsum <a href=\"#\" rel=\"noopener\">dolor sit</a> amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore."
+  }, {
+    "question" : "Can I host a private event?",
+    "answer" : "Lorem ipsum <a href=\"#\" rel=\"noopener\">dolor sit</a> amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
+  }, {
+    "question" : "Does your menu offer gluten free options?",
+    "answer" : "Lorem ipsum <a href=\"#\" rel=\"noopener\">dolor sit</a> amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
+  }, {
+    "question" : "Is catering available?",
+    "answer" : "Lorem ipsum <a href=\"#\" rel=\"noopener\">dolor sit</a> amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
+  }, {
+    "question" : "How can I purchase a gift card?",
+    "answer" : "Lorem ipsum <a href=\"#\" rel=\"noopener\">dolor sit</a> amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua."
+  } ]
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.module",
+    "name" : "module",
+    "display_width" : null,
+    "label" : "Module",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.module.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode",
+      "help_text" : "Check if this module appears against a dark background.",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "toggle",
+      "type" : "boolean",
+      "default" : false
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : false
+    }
+  }, {
+    "id" : "styles.layout",
+    "name" : "layout",
+    "display_width" : null,
+    "label" : "Layout",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.layout.columns",
+      "name" : "columns",
+      "display_width" : null,
+      "label" : "Number of Columns",
+      "required" : false,
+      "locked" : false,
+      "display" : "slider",
+      "min" : 1,
+      "max" : 4,
+      "step" : 1,
+      "type" : "number",
+      "default" : 3
+    }, {
+      "id" : "styles.layout.row_alignment",
+      "name" : "row_alignment",
+      "display_width" : null,
+      "label" : "Row Alignment",
+      "required" : false,
+      "locked" : false,
+      "display" : "radio",
+      "choices" : [ [ "flex-start", "Left" ], [ "center", "Center" ], [ "flex-end", "Right" ] ],
+      "type" : "choice",
+      "default" : "flex-start"
+    }, {
+      "id" : "styles.layout.gutter",
+      "name" : "gutter",
+      "display_width" : null,
+      "label" : "Gutter",
+      "required" : false,
+      "locked" : false,
+      "display" : "text",
+      "step" : 1,
+      "suffix" : "px",
+      "type" : "number",
+      "default" : 40
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "columns" : 3,
+      "row_alignment" : "flex-start",
+      "gutter" : 40
+    }
+  }, {
+    "id" : "styles.heading",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.heading.alignment",
+      "name" : "alignment",
+      "display_width" : null,
+      "label" : "Alignment",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "center"
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "alignment" : "center"
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "module" : {
+      "dark_mode" : false
+    },
+    "layout" : {
+      "columns" : 3,
+      "row_alignment" : "flex-start",
+      "gutter" : 65
+    },
+    "heading" : {
+      "alignment" : "center"
+    }
+  }
+} ]

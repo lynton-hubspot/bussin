@@ -1,0 +1,88 @@
+<!--
+  templateType: section
+  label: Two Column - Text & Image Staggered
+  description: "Two columns with text and images"
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/two-col-staggered.png
+-->
+
+{% dnd_section padding={
+  'default': {'top': 100,'bottom': 100 },
+  'mobile': {'top': 0,'bottom': 0 }
+  }
+%}
+  {% dnd_column width=6 %}
+    {% dnd_row %}
+      {% dnd_module path="@hubspot/horizontal_spacer" 
+          label="Horizontal Spacer",
+          padding={'top': 100}
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% dnd_row %}
+    {% dnd_module path="../modules/Theme Rich Text",
+      eyebrow="",
+      heading="Text Module with Two Image Option",
+      heading_level="h2",
+      subheading="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est",
+      text='',
+      add_cta=true,
+      cta=[
+        {
+          'color': 'text-link',
+          'text': 'Secondary CTA',
+          'link': {
+            'url': {
+              'href': '#'
+            }
+          }
+        }
+      ]
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_row %}
+  {% dnd_row %}
+    {% dnd_module path="@hubspot/horizontal_spacer" 
+      label="Horizontal Spacer",
+      padding={'top': 100}
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_row %}
+  {% dnd_row %}
+    {% dnd_module path="../modules/Theme Image",
+      image={
+        'src': "{{ get_asset_url('../../assets/images/about-img2.jpg') }}"
+      },
+      styles={
+        'image':{
+          'animation':'up'
+        }
+      }
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=6, offset=6 %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Theme Image",
+        image={
+          'src': "{{ get_asset_url('../../assets/images/about-img1.jpg') }}"
+        },
+        styles={
+          'image':{
+            'animation':'up'
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+    {% dnd_row %}
+      {% dnd_module path="@hubspot/horizontal_spacer" 
+        label="Horizontal Spacer",
+        padding={'top': 100}
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

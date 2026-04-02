@@ -1,0 +1,60 @@
+<!--
+  templateType: section
+  label: Two Column - Text Only
+  description: "Simple two columns of text."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/two-col-text.png
+-->
+
+{% dnd_section
+  padding={'top': 0, 'bottom': 100},
+  background_image={{ context.bg_image || nul }}
+%}
+
+{% dnd_column %}
+
+  {% dnd_row padding={'bottom': 50} %}
+    {% dnd_module path="../modules/Theme Rich Text",
+        eyebrow="",
+        heading="Two Column Text Module",
+        heading_level="h2",
+        subheading="",
+        text="",
+        add_cta=false
+    %}
+    {% end_dnd_module %}
+  {% end_dnd_row %}
+
+  {% dnd_row %}
+        {% dnd_column width=6 %}
+          {% dnd_row %}
+            {% dnd_module path="../modules/Theme Rich Text",
+                eyebrow="",
+                heading="Subheadline Goes Here",
+                heading_level="h3",
+                subheading="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat.",
+                text="",
+                add_cta=false
+            %}
+            {% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+
+        {% dnd_column width=6, offset=6 %}
+          {% dnd_row %}
+            {% dnd_module path="../modules/Theme Rich Text",
+                eyebrow="",
+                heading="&nbsp;",
+                heading_level="h3",
+                subheading="Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat.",
+                text="",
+                add_cta=false
+              %}
+            {% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+  {% end_dnd_row %} 
+
+{% end_dnd_column %}
+
+{% end_dnd_section %}

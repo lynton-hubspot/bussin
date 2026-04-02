@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "inline_help_text" : "Quickly create two columns with text and an image.",
+  "icon" : "../../../assets/icons/modules/text-and-image-columns.svg",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 78005215028,
+  "label" : "Text and Image Columns",
+  "is_available_for_new_content" : true
+}

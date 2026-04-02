@@ -1,0 +1,102 @@
+<!--
+  templateType: section
+  label: Two Column Locations
+  description: "Two columns of locations/texts with background."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/footer-locations.png
+-->
+
+{% dnd_section
+  max_width=1125,
+  padding={'top': 70, 'bottom': 70},
+  background_image={
+    "backgroundPosition": "MIDDLE_CENTER",
+    "backgroundSize": "cover",
+    "imageUrl": get_asset_url('../../assets/images/location-bkgrd.jpg')
+  }
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_column width=5 %}
+        {% dnd_row vertical_alignment="TOP" %}
+          {% dnd_module path="../modules/Text and Image Columns",
+            text={
+              "eyebrow":"",
+              "heading":"Austin",
+              "heading_level":"h3",
+              "text":'<p style="font-size: 18px;"><small style="font-size: 13px;">ADDRESS</small><br>4504 Valley Lane Austin, TX 78660</p><p style="font-size: 18px;"><small style="font-size: 13px;">HOURS</small><br>Monday - Sunday: 10am - 10pm</p><p style="font-size: 18px;"><small style="font-size: 13px;">PHONE</small><br>512-644-2393</p>',
+              "add_cta": false
+            },
+            image={
+              "image":{
+                "src":"{{ get_asset_url('../../assets/images/map1.jpg') }}"
+              }
+            },
+            layout={
+              "vertical_alignment":"top",
+              "column_distribution":'4'
+            },
+            styles={
+              "text": {
+                "dark_mode":true
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=5, offset=7 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Text and Image Columns",
+            text={
+              "eyebrow":"",
+              "heading":"Houston",
+              "heading_level":"h3",
+              "text":'<p style="font-size: 18px;"><small style="font-size: 13px;">ADDRESS</small><br>4820 Bird Spring Lane Houston, TX 77077</p><p style="font-size: 18px;"><small style="font-size: 13px;">HOURS</small><br>Monday - Sunday: 10am - 10pm</p><p style="font-size: 18px;"><small style="font-size: 13px;">PHONE</small><br>281-588-9253</p>',
+              "add_cta": false
+            },
+            image={
+              "image":{
+                "src":"{{ get_asset_url('../../assets/images/map2.jpg') }}"
+              }
+            },
+            layout={
+              "vertical_alignment":"top",
+              "column_distribution":'4'
+            },
+            styles={
+              "text": {
+                "dark_mode":true
+              }
+            }
+          %}
+            {% module_attribute "text" %}{% end_module_attribute %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_row %}
+    {% dnd_row padding={'top': 30} %}
+        {% dnd_module path="../modules/Button" 
+          cta=[
+            {
+              'color': 'secondary',
+              'text': 'Book a Table',
+              'link': {
+                'url': {
+                  'href': '#'
+                }
+              }
+            }
+          ],
+          cta_alignment='center',
+          styles={
+            'module': {
+              'dark_mode': true
+            }
+          }
+        %}
+        {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

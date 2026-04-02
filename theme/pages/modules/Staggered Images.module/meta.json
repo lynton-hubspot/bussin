@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "inline_help_text" : "A set of images with masonry layout.",
+  "icon" : "../../../assets/icons/modules/staggerd-images.svg",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 78003992375,
+  "label" : "Image Grid",
+  "is_available_for_new_content" : true
+}

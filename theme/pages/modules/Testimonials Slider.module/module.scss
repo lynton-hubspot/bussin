@@ -1,0 +1,125 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.testimonials-slider {
+  .splide {
+    position: relative;
+    padding-bottom: 0;
+
+    &__arrows {
+      display: flex;
+      position: absolute;
+      bottom: 110px;
+      right: 80px;
+
+      @include bp(tablet, true) {
+        left: auto;
+        right: 20px;
+        bottom: 20px;
+      }
+    }
+
+    &__arrow {
+      svg {
+        path {
+          stroke: var(--arrows);
+        }
+      }
+
+      @include hover-state() {
+        svg {
+          path {
+            stroke: var(--arrows-hover);
+          }
+        }
+      }
+    }
+
+    &__pagination {
+      width: 100%;
+      max-width: 550px;
+      left: 25px;
+      right: auto;
+      overflow: hidden;
+
+      @include bp(tablet) {
+        width: calc(50% - 110px);
+        left: calc(50% + clamp(2rem, 5%, 100px) + 110px);
+      }
+    }
+
+    &__slide {
+      @include bp(tablet) {
+        display: flex;
+      }
+
+      &-image,
+      &-text {
+        width: 100%;
+
+        @include bp(tablet) {
+          width: 50%;
+          flex-basis: 50%;
+        }
+      }
+
+      &-image {
+        aspect-ratio: 1/1;
+
+        img {
+          object-fit: cover;
+          width: 100%;
+          height: 100%;
+        }
+      }
+
+      &-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        &--inner {
+          padding: 50px 25px 100px;
+
+          @include bp(tablet) {
+            padding: 100px clamp(2rem, 5%, 100px);
+          }
+
+          .stars {
+            svg {
+              path {
+                fill: var(--base-color);
+              }
+            }
+          }
+        }
+
+        @include bp(tablet) {
+          margin: 4em 0 4em -10%;
+          width: 60%;
+          flex-basis: 60%;
+        }
+
+        .h3 {
+          line-height: 1.5;
+        }
+      }
+
+      &-meta {
+        display: flex;
+        align-items: center;
+        margin-top: 2rem;
+
+        img {
+          margin-right: 1.2rem;
+          max-width: 60px;
+          height: auto;
+        }
+
+        p {
+          margin-top: 0;
+        }
+      }
+    }
+  }
+}

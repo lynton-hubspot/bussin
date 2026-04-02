@@ -1,0 +1,31 @@
+<!--
+  templateType: section
+  label: Locations
+  description: "Two rows of locations with map on one side and contact info on the other."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/contact.png
+-->
+
+{% dnd_section %}
+
+  {% dnd_column %}
+    {% dnd_row padding={'top': 35, 'bottom': 35} %}
+      {% dnd_module path="../modules/Contact Info",
+        heading={
+          'heading': 'Austin'
+        },
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+    {% dnd_row padding={'top': 35, 'bottom': 80} %}
+      {% dnd_module path="../modules/Contact Info",
+        heading={
+          'heading': 'Houston'
+        },
+        layout={
+          'placement': 'right'
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+{% end_dnd_section %}

@@ -1,0 +1,51 @@
+@import "src/scss/mixins/responsive";
+
+.faq {
+  &__wrapper {
+    display: flex;
+    width: 100%;
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+    flex-wrap: wrap;
+    justify-content: var(--faq-alignment, flex-basis);
+
+    @include bp(tablet, true) {
+      width: 90%;
+      display: block;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+  }
+
+  &__item {
+    flex-basis: var(--faq-col, 33.33%);
+    padding: 0 var(--faq-half-gutter, 20px) var(--faq-gutter, 40px);
+
+    @include bp(tablet-landscape, true) {
+      flex-basis: 50%;
+      padding: 0 15px 30px;
+    }
+
+    @include bp(tablet, true) {
+      padding: 0;
+
+      + .faq__item {
+        margin-top: 1.5rem;
+      }
+    }
+
+    &--answer {
+      margin-top: 1rem;
+      font-size: 0.85em;
+
+      @include bp(desktop, true) {
+        font-size: 1em;
+      }
+
+      @include bp(tablet, true) {
+        margin-top: 0.5rem;
+      }
+    }
+  }
+}

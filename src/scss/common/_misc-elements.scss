@@ -1,0 +1,253 @@
+// Links
+a,
+.link {
+  color: var(--links);
+  text-decoration: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 0.2s ease-in-out;
+  }
+
+  @include hover-state {
+    color: var(--links-hover);
+  }
+
+  :is(p, h1, h2, h3, h4, h5, h6, .theme-ctas) &:not(.button) {
+    position: relative;
+    display: inline;
+    transition: color 300ms ease, background 300ms ease;
+    background-image: linear-gradient(90deg, var(--links), var(--links));
+    background-size: 100% 0px;
+    background-position: 0 100%;
+
+    @include hover-state {
+      background-size: 100% 2px;
+    }
+  }
+
+  h3:focus-within ~ .theme-ctas &,
+  h4:focus-within ~ .theme-ctas & {
+    outline: 1px solid var(--links-hover);
+    outline-offset: 4px;
+  }
+}
+
+// Lists
+ul:not([class*="hsfc"]),
+ol:not([class*="hsfc"]) {
+  padding-left: 0;
+  color: var(--base-color);
+  display: inline-block;
+
+  li {
+    display: flex;
+    padding-left: 0;
+    list-style-type: none;
+
+    &::marker {
+      /* Using ::before since ::marker is very limited style wise */
+      display: none;
+    }
+
+    &::before {
+      content: var(--bullet-content, '\25CF');
+      display: inline-block;
+      margin-right: 10px;
+      font-size: 1em;
+      line-height: 1.5em;
+      color: var(--bullet-color, var(--accent-color));
+    }
+
+    + li {
+      margin-top: var(--list-spacing, 0.5rem);
+    }
+  }
+
+  ul,
+  ol {
+    margin-top: 0;
+  }
+
+  .lists--split & {
+    @include bp(tablet-landscape) {
+      columns: 2;
+      column-gap: clamp(2rem, 7vw, 130px);
+
+      li {
+        break-inside: avoid;
+      }
+    }
+  }
+
+  .lists--image & {
+    li {
+      min-height: var(--bullet-image-height);
+      padding-top: 2px; /* To avoid bullet being cut off in columned lists */
+
+      &::before {
+        content: '';
+        background-image: var(--bullet-image);
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        height: var(--bullet-image-height);
+        width: var(--bullet-image-width);
+        min-width: var(--bullet-image-width);
+        vertical-align: middle;
+        margin-top: -0.1em;
+      }
+    }
+  }
+
+  .lists--icon & {
+    li {
+      &::before {
+        font-family: 'Font Awesome 5 Free', 'Font Awesome 5 Brands';
+        font-weight: var(--bullet-weight);
+        font-size: 1.5em;
+        line-height: 1.2em;
+        vertical-align: middle;
+      }
+    }
+  }
+}
+
+// Misc
+figure {
+  margin: 0;
+}
+
+hr {
+  @include rule;
+}
+
+br {
+  margin: 0;
+}
+
+p {
+  color: var(--base-color);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  + ul,
+  + ol {
+    margin-top: 1rem;
+  }
+}
+
+.text {
+  &--left {
+    text-align: left;
+
+    .theme-ctas {
+      justify-content: flex-start;
+
+      @include bp(mobile, true) {
+        align-items: flex-start;
+      }
+    }
+  }
+
+  &--center {
+    text-align: center;
+
+    .theme-ctas {
+      justify-content: center;
+
+      @include bp(mobile, true) {
+        align-items: center;
+      }
+    }
+  }
+
+  &--right {
+    text-align: right;
+
+    .theme-ctas {
+      justify-content: flex-end;
+
+      @include bp(mobile, true) {
+        align-items: flex-start;
+      }
+    }
+  }
+
+  &-mobile {
+    &--left {
+      @include bp(tablet, true) {
+        text-align: left;
+      }
+
+      .theme-ctas {
+        @include bp-between(mobile, tablet) {
+          justify-content: flex-start;
+        }
+
+        @include bp(mobile, true) {
+          align-items: flex-start;
+        }
+      }
+    }
+
+    &--center {
+      @include bp(tablet, true) {
+        text-align: center;
+      }
+
+      .theme-ctas {
+        @include bp-between(mobile, tablet) {
+          justify-content: center;
+        }
+
+        @include bp(mobile, true) {
+          align-items: center;
+        }
+      }
+    }
+
+    &--right {
+      @include bp(tablet, true) {
+        text-align: right;
+      }
+
+      .theme-ctas {
+        @include bp-between(mobile, tablet) {
+          justify-content: flex-end;
+        }
+
+        @include bp(mobile, true) {
+          align-items: flex-end;
+        }
+      }
+    }
+  }
+}
+
+.image-fit {
+  &--cover {
+    img {
+      object-fit: cover;
+    }
+  }
+
+  &--contain {
+    img {
+      object-fit: contain;
+    }
+  }
+}
+
+.hs-tools-menu {
+  ul {
+    @include unlist;
+
+    width: 100%;
+  }
+}

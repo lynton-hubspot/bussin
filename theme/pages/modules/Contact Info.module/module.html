@@ -1,0 +1,25 @@
+{% import '../../macros/modules.html' as modules %}
+
+{% call modules.module_wrapper(module, "contact-info") %}
+  <div class="row-fluid vertical-align--{{ module.layout.vertical_alignment }} placement--{{ module.layout.placement }} placement-mobile--{{ module.layout.mobile_placement }}">
+    <div class="contact-info__map widget-span span6">
+      {% if module.map.type == "image" %}
+        {{ fields.image_field(module.map.image) }}
+      {% elif module.map.type == "embed" %}
+        {{ module.map.embed }}
+      {% endif %}
+    </div>
+
+    <div class="contact-info__text-wrapper widget-span span6">
+      {{ modules.theme_text(module.heading, module.styles.heading, "heading heading--small", ctas = false) }}
+      <ul class="contact-info__text">
+        {% for item in module.location %}
+          <li>
+            <h4>{{ item.title }}</h4>
+            <span class="subheading">{{ item.context }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+{% endcall %}

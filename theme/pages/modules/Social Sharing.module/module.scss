@@ -1,0 +1,71 @@
+@use "sass:map";
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+@import "src/scss/variables/misc-variables";
+
+.social-share {
+  $main: &;
+
+  display: flex;
+  align-items: center;
+  margin-bottom: 2em;
+
+  .social-media {
+    display: flex;
+
+    &__label {
+      transform: none;
+      top: 0;
+      margin: 0 auto;
+      position: relative;
+      font-size: 13px;
+    }
+
+    &__service {
+      margin: 0.5rem;
+    }
+  }
+
+  &.vertical {
+    flex-direction: column;
+
+    .social-media {
+      flex-direction: column;
+
+      @include bp(tablet, true) {
+        flex-direction: row;
+      }
+    }
+  }
+
+  &.horizontal {
+    flex-direction: row;
+    justify-content: center;
+
+    @include bp(tablet, true) {
+      flex-direction: column;
+    }
+
+    .social-media {
+      &__label {
+        margin: 0 1rem 0 0;
+
+        @include bp(tablet, true) {
+          margin: 0;
+        }
+      }
+    }
+
+    &.right {
+      justify-content: flex-end;
+    }
+
+    &.center {
+      justify-content: center;
+    }
+
+    &.left {
+      justify-content: flex-start;
+    }
+  }
+}

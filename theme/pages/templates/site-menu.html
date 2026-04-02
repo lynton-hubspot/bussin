@@ -1,0 +1,56 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/menu.png
+  label: "Menu/Products"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/header-with-subnav.html', padding={'top': 100, 'bottom': 0} %}
+
+    {% dnd_section %}
+      {% dnd_module path='../modules/Showcase Slider',
+        heading={
+          'heading': ''
+        },
+        slides=[
+          {
+            'image': {
+              'src': "{{ get_asset_url('../../assets/images/menu-item1@2x.jpg') }}"
+            }
+          },
+          {
+            'image': {
+              'src': "{{ get_asset_url('../../assets/images/menu-item2@2x.jpg') }}"
+            }
+          },
+          {
+            'image': {
+              'src': "{{ get_asset_url('../../assets/images/menu-item3@2x.jpg') }}"
+            }
+          },
+          {
+            'image': {
+              'src': "{{ get_asset_url('../../assets/images/menu-item4@2x.jpg') }}"
+            }
+          }
+        ]
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+    
+
+    {% include_dnd_partial path='../sections/menu.html' %}
+
+    {% include_dnd_partial path='../sections/footer-locations.html' %}
+    {% include_dnd_partial path='../sections/footer-form.html' %}
+  {% end_dnd_area %}
+{% endblock %}

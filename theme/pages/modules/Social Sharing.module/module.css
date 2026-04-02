@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.social-share{display:flex;align-items:center;margin-bottom:2em}.social-share .social-media{display:flex}.social-share .social-media__label{transform:none;top:0;margin:0 auto;position:relative;font-size:13px}.social-share .social-media__service{margin:.5rem}.social-share.vertical{flex-direction:column}.social-share.vertical .social-media{flex-direction:column}@media not screen and (min-width:768px){.social-share.vertical .social-media{flex-direction:row}}.social-share.horizontal{flex-direction:row;justify-content:center}@media not screen and (min-width:768px){.social-share.horizontal{flex-direction:column}}.social-share.horizontal .social-media__label{margin:0 1rem 0 0}@media not screen and (min-width:768px){.social-share.horizontal .social-media__label{margin:0}}.social-share.horizontal.right{justify-content:flex-end}.social-share.horizontal.center{justify-content:center}.social-share.horizontal.left{justify-content:flex-start}

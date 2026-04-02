@@ -1,0 +1,69 @@
+<!--
+  templateType: section
+  label: Hero - Full Width with Arrow
+  description: "A full width hero with just text, an image, and an animated arrow."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/hero-with-arrow.png
+-->
+
+{% dnd_section full_width=true %}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module path="../modules/Hero - Full Width",
+        text={
+          "eyebrow": "",
+          "heading": "",
+          "heading_level": "",
+          "subheading": "",
+          "text": '<p><img src="{{ get_asset_url(\'../../assets/images/hero-logo@2x.png\') }}" alt="hero-logo" width="264" loading="lazy" style="width: 264px;"></p>'
+        },
+        media={
+          "type": "arrow"
+        },
+        styles={
+          "module": {
+            "max_width": 740,
+            "background": {
+              "bg_type": "image",
+              "bg_image": {
+                "src": get_asset_url('../../assets/images/hero-img.jpg')
+              },
+              "overlay": {
+                "color": "#000000",
+                "opacity": 50
+              }
+            },
+            "padding": {
+              "desktop": {
+                "padding": {
+                  "top": {
+                    "value": 200
+                  },
+                  "bottom": {
+                    "value": 200
+                  }
+                }
+              },
+              "mobile": {
+                "padding": {
+                  "top": {
+                    "value": 100
+                  },
+                  "bottom": {
+                    "value": 100
+                  }
+                }
+              }
+            }
+          },
+          "text": {
+            "dark_mode": true
+          },
+          "media": {
+            "overlap_height": "no-overlap"
+          }
+        } %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

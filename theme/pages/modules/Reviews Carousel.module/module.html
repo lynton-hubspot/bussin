@@ -1,0 +1,48 @@
+{% import '../../macros/modules.html' as modules %}
+
+
+{% call modules.module_wrapper(module, "reviews") %}
+
+  {{ modules.theme_text(module.heading, module.styles.heading, "heading") }}
+
+  {% set data = {
+    type: 'loop',
+    pagination: false,
+    perPage: module.columns_per_row,
+    perMove: 1,
+    gap: "70px",
+    i18n: {
+      prev: module.strings.prev,
+      first: module.strings.first,
+      next: module.strings.next,
+      last: module.strings.last
+    },
+    breakpoints: {
+      "860": {
+        perPage: 1
+      }
+    }
+  } %}
+
+  {% call modules.splide(data) %}
+    {% for review in module.testimonials %}
+        {% call modules.theme_text(review, module.styles.text, "splide__slide review", custom_text=true) %}
+          <div class="review__meta">
+            <h3 class="review__name">{{ review.person_name }}</h3>
+            <span>
+              {% for star in range(0,review.stars) %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="17.876" height="17" viewBox="0 0 17.876 17">
+                  <path id="Icon_feather-star" data-name="Icon feather-star" d="M11.938,3,14.7,8.6l6.176.9-4.469,4.353L17.462,20l-5.524-2.9L6.414,20l1.055-6.149L3,9.5l6.176-.9Z" transform="translate(-3 -3)"/>
+                </svg>              
+              {% endfor %}
+            </span>
+          </div>
+          <div class="review__quote">
+            {{ review.quote }}
+          </div>
+          {% if review.date %}<span class="review__date">{{ review.date }}</span>{% endif %}
+        {% endcall %}
+    {% endfor %}
+  {% endcall %}
+
+{% endcall %}

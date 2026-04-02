@@ -1,0 +1,539 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : ""
+}, {
+  "id" : "map",
+  "name" : "map",
+  "display_width" : null,
+  "label" : "Map",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "map.type",
+    "name" : "type",
+    "display_width" : null,
+    "label" : "Type",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : true,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "image", "Static Image" ], [ "embed", "Google Maps Embed" ] ],
+    "type" : "choice",
+    "default" : "embed"
+  }, {
+    "id" : "map.image",
+    "name" : "image",
+    "display_width" : null,
+    "label" : "Image",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "map.type",
+      "controlling_value_regex" : "image",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "responsive" : false,
+    "resizable" : true,
+    "show_loading" : false,
+    "type" : "image",
+    "default" : {
+      "src" : "",
+      "alt" : null,
+      "loading" : "lazy"
+    }
+  }, {
+    "id" : "map.embed",
+    "name" : "embed",
+    "display_width" : null,
+    "label" : "Google Maps Embed Code",
+    "help_text" : "",
+    "inline_help_text" : "1. Go to http://maps.google.com<br>2. Find the locatin you want to embed<br>3. Click <em>Share</em><br>4. Click <em>Embed a map</em><br>5. Click <em>COPY HTML</em><br>6. Paste HTML to this field",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "visibility" : {
+      "controlling_field" : "map.type",
+      "controlling_value_regex" : "embed",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27557.855107676696!2d-97.77125820446967!3d30.301693436991695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8644b4d3bc2bd543%3A0x50db017673aa284b!2sAustin%20Pets%20Alive*21!5e0!3m2!1sen!2sus!4v1649425911085!5m2!1sen!2sus\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "type" : "embed",
+    "image" : {
+      "src" : "",
+      "alt" : null,
+      "loading" : "lazy"
+    },
+    "embed" : "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27557.855107676696!2d-97.77125820446967!3d30.301693436991695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8644b4d3bc2bd543%3A0x50db017673aa284b!2sAustin%20Pets%20Alive*21!5e0!3m2!1sen!2sus!4v1649425911085!5m2!1sen!2sus\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe>"
+  }
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "display_width" : null,
+  "label" : "Heading",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "heading.eyebrow",
+    "name" : "eyebrow",
+    "display_width" : null,
+    "label" : "Eyebrow",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : ""
+  }, {
+    "id" : "heading.heading",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : true,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Location Name"
+  }, {
+    "id" : "heading.heading_level",
+    "name" : "heading_level",
+    "display_width" : null,
+    "label" : "Heading Level",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "h1", "H1" ], [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ], [ "h6", "H6" ] ],
+    "type" : "choice",
+    "default" : "h3"
+  }, {
+    "id" : "heading.subheading",
+    "name" : "subheading",
+    "display_width" : null,
+    "label" : "Sub-Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : true,
+    "show_emoji_picker" : false,
+    "type" : "text"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "eyebrow" : "",
+    "heading" : "Location Name",
+    "heading_level" : "h3"
+  }
+}, {
+  "id" : "location",
+  "name" : "location",
+  "display_width" : null,
+  "label" : "Info Lines",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : "93828f87-f439-377d-9ad2-c7f5e501a9ee",
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "93828f87-f439-377d-9ad2-c7f5e501a9ee",
+    "name" : "title",
+    "display_width" : null,
+    "label" : "Title",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Title Label:"
+  }, {
+    "id" : "886a9395-7df0-c8e4-fe4d-c2d837d012b3",
+    "name" : "context",
+    "display_width" : null,
+    "label" : "Context",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "title" : "Address",
+    "context" : "4504 Valley Lane Austin, TX 78660"
+  }, {
+    "title" : "Hours",
+    "context" : "Monday - Sunday: 10am - 10pm"
+  }, {
+    "title" : "Phone",
+    "context" : "512-644-2393"
+  } ]
+}, {
+  "id" : "layout",
+  "name" : "layout",
+  "display_width" : null,
+  "label" : "Layout",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "layout.vertical_alignment",
+    "name" : "vertical_alignment",
+    "display_width" : null,
+    "label" : "Vertical Alignment",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : true,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "top", "Top" ], [ "middle", "Middle" ], [ "bottom", "Bottom" ] ],
+    "type" : "choice",
+    "default" : "middle"
+  }, {
+    "id" : "layout.placement",
+    "name" : "placement",
+    "display_width" : null,
+    "label" : "Placement",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : true,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "left", "Media to Left of Text" ], [ "right", "Media to Right of Text" ] ],
+    "type" : "choice",
+    "default" : "left"
+  }, {
+    "id" : "layout.mobile_placement",
+    "name" : "mobile_placement",
+    "display_width" : null,
+    "label" : "Mobile Placement",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : true,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "above", "Media Above Text" ], [ "below", "Media Below Text" ] ],
+    "type" : "choice",
+    "default" : "below"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "vertical_alignment" : "middle",
+    "placement" : "left",
+    "mobile_placement" : "below"
+  }
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.dark_mode",
+    "name" : "dark_mode",
+    "display_width" : null,
+    "label" : "Dark Mode?",
+    "inline_help_text" : "Check this if module appears against a dark background.",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : false
+  }, {
+    "id" : "styles.heading",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.heading.alignment",
+      "name" : "alignment",
+      "display_width" : null,
+      "label" : "Text Alignment",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "left"
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "alignment" : "left"
+    }
+  }, {
+    "id" : "styles.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.text.alignment",
+      "name" : "alignment",
+      "display_width" : null,
+      "label" : "Text Alignment",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "left"
+    }, {
+      "id" : "styles.text.lists",
+      "name" : "lists",
+      "display_width" : null,
+      "label" : "Lists",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "lists.columns",
+        "name" : "columns",
+        "display_width" : null,
+        "label" : "Columned List",
+        "inline_help_text" : "Split lists into two columns.",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      }, {
+        "id" : "lists.spacing",
+        "name" : "spacing",
+        "display_width" : null,
+        "label" : "Space between list items",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number"
+      }, {
+        "id" : "lists.type",
+        "name" : "type",
+        "display_width" : null,
+        "label" : "Bullet Type",
+        "help_text" : "",
+        "inline_help_text" : "Change the bullet design for unordered lists (ul).",
+        "required" : false,
+        "locked" : false,
+        "display" : "select",
+        "placeholder" : "",
+        "choices" : [ [ "25CF", "Disc" ], [ "25CB", "Circle" ], [ "25A0", "Square" ], [ "image", "Image" ], [ "fontawesome", "FontAwesome Icon" ] ],
+        "type" : "choice"
+      }, {
+        "id" : "lists.icon",
+        "name" : "icon",
+        "display_width" : null,
+        "label" : "Bullet Icon",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "lists.type",
+          "controlling_value_regex" : "fontawesome",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "icon_set" : "fontawesome-5.0.10",
+        "type" : "icon",
+        "default" : { }
+      }, {
+        "id" : "lists.color",
+        "name" : "color",
+        "display_width" : null,
+        "label" : "Bullet Color",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "lists.type",
+          "controlling_value_regex" : "image",
+          "operator" : "NOT_EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "type" : "color",
+        "default" : {
+          "color" : null,
+          "opacity" : 100
+        }
+      }, {
+        "id" : "lists.image",
+        "name" : "image",
+        "display_width" : null,
+        "label" : "Bullet Image",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "lists.type",
+          "controlling_value_regex" : "image",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "responsive" : false,
+        "resizable" : true,
+        "show_loading" : false,
+        "type" : "image",
+        "default" : {
+          "src" : "",
+          "alt" : null,
+          "loading" : "disabled",
+          "width" : 32,
+          "height" : 32
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "columns" : false,
+        "icon" : { },
+        "color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "image" : {
+          "src" : "",
+          "alt" : null,
+          "loading" : "disabled",
+          "width" : 32,
+          "height" : 32
+        }
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "alignment" : "left",
+      "lists" : {
+        "columns" : false,
+        "icon" : { },
+        "color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "image" : {
+          "src" : "",
+          "alt" : null,
+          "loading" : "disabled",
+          "width" : 32,
+          "height" : 32
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "dark_mode" : false,
+    "heading" : {
+      "alignment" : "left"
+    },
+    "text" : {
+      "alignment" : "left",
+      "lists" : {
+        "columns" : false,
+        "icon" : { },
+        "color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "image" : {
+          "src" : "",
+          "alt" : null,
+          "loading" : "disabled",
+          "width" : 32,
+          "height" : 32
+        }
+      }
+    }
+  }
+} ]

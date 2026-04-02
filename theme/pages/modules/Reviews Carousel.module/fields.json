@@ -1,0 +1,370 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text"
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "display_width" : null,
+  "label" : "Heading",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "heading.eyebrow",
+    "name" : "eyebrow",
+    "display_width" : null,
+    "label" : "Eyebrow",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : ""
+  }, {
+    "id" : "heading.heading",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : true,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Our customers love us"
+  }, {
+    "id" : "heading.heading_level",
+    "name" : "heading_level",
+    "display_width" : null,
+    "label" : "Heading Level",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "h1", "H1" ], [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ], [ "h6", "H6" ] ],
+    "type" : "choice",
+    "default" : "h2"
+  }, {
+    "id" : "heading.subheading",
+    "name" : "subheading",
+    "display_width" : null,
+    "label" : "Sub-Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : true,
+    "show_emoji_picker" : false,
+    "type" : "text"
+  }, {
+    "id" : "heading.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "eyebrow" : "",
+    "heading" : "Our customers love us",
+    "heading_level" : "h2"
+  }
+}, {
+  "id" : "testimonials",
+  "name" : "testimonials",
+  "display_width" : null,
+  "label" : "Reviews",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : 1,
+    "max" : null,
+    "sorting_label_field" : null,
+    "default" : 3
+  },
+  "children" : [ {
+    "id" : "testimonials.quote",
+    "name" : "quote",
+    "display_width" : null,
+    "label" : "Quote",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext",
+    "default" : "<p>\"Lorem ipsum dolor sit amet dolor, elit consectetuer adipiscing elit. Donec odio. Nullam malesuada erat aenean dignissim pellentesque\"</p>"
+  }, {
+    "id" : "testimonials.person_name",
+    "name" : "person_name",
+    "display_width" : null,
+    "label" : "Name",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Lisa Simpson"
+  }, {
+    "id" : "5ac3e35e-63b3-4697-508a-1e25ce70d3dd",
+    "name" : "stars",
+    "display_width" : null,
+    "label" : "Stars",
+    "required" : false,
+    "locked" : false,
+    "display" : "radio",
+    "choices" : [ [ "1", "★" ], [ "2", "★★" ], [ "3", "★★★" ], [ "4", "★★★★" ], [ "5", "★★★★★" ] ],
+    "type" : "choice"
+  }, {
+    "id" : "6c4ef3ca-6988-15fb-16a4-1fe80a10341b",
+    "name" : "date",
+    "display_width" : null,
+    "label" : "Date / Subtext",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "June 29, 2022"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "quote" : "<p>\"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est\"</p>",
+    "person_name" : "Vivian L.",
+    "stars" : 5,
+    "date" : "June 29, 2022"
+  }, {
+    "quote" : "<p>\"Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.\"</p>",
+    "person_name" : "Michelle W.",
+    "stars" : 4,
+    "date" : "May 11, 2022"
+  }, {
+    "quote" : "<p>\"Lorem ipsum dolor sit amet dolor, elit consectetuer adipiscing elit. Donec odio. Nullam malesuada erat aenean dignissim pellentesque\"</p>",
+    "person_name" : "Lisa Simpson",
+    "stars" : 5,
+    "date" : "Custom Subtext"
+  } ]
+}, {
+  "id" : "columns_per_row",
+  "name" : "columns_per_row",
+  "display_width" : null,
+  "label" : "Number of Columns",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "display" : "text",
+  "min" : 1,
+  "max" : 3,
+  "step" : 1,
+  "type" : "number",
+  "default" : 2
+},{
+  "name": "strings",
+  "label": "Strings",
+  "required": false,
+  "locked": false,
+  "children": [
+    {
+      "name": "first",
+      "label": "First Button Aria Label",
+      "required": false,
+      "locked": false,
+      "validation_regex": "",
+      "allow_new_line": false,
+      "show_emoji_picker": false,
+      "type": "text",
+      "placeholder": "",
+      "inline_help_text": "",
+      "help_text": "Text displayed in the prev/next button when directing to the first slide",
+      "default": "Go to First Slide"
+    },
+    {
+      "name": "last",
+      "label": "Last Button Aria Label",
+      "required": false,
+      "locked": false,
+      "validation_regex": "",
+      "allow_new_line": false,
+      "show_emoji_picker": false,
+      "type": "text",
+      "placeholder": "",
+      "inline_help_text": "",
+      "help_text": "Text displayed in the prev/next button when directing to the last slide",
+      "default": "Go to Last Slide"
+    },
+    {
+      "name": "prev",
+      "label": "Previous Button Aria Label",
+      "required": false,
+      "locked": false,
+      "validation_regex": "",
+      "allow_new_line": false,
+      "show_emoji_picker": false,
+      "type": "text",
+      "placeholder": "",
+      "inline_help_text": "",
+      "help_text": "",
+      "default": "Previous Slide"
+    },
+    {
+      "name": "next",
+      "label": "Next Button Aria Label",
+      "required": false,
+      "locked": false,
+      "validation_regex": "",
+      "allow_new_line": false,
+      "show_emoji_picker": false,
+      "type": "text",
+      "placeholder": "",
+      "inline_help_text": "",
+      "help_text": "",
+      "default": "Next Slide"
+    }
+  ],
+  "type": "group",
+  "inline_help_text": "",
+  "help_text": "",
+  "default": {}
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.module",
+    "name" : "module",
+    "display_width" : null,
+    "label" : "Module",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.module.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode?",
+      "help_text" : "Check if this module appears against a dark background.",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : false
+    }
+  }, {
+    "id" : "styles.heading",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.heading.alignment",
+      "name" : "alignment",
+      "display_width" : null,
+      "label" : "Alignment",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "center"
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "alignment" : "center"
+    }
+  }, {
+    "id" : "styles.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.text.alignment",
+      "name" : "alignment",
+      "display_width" : null,
+      "label" : "Text Alignment",
+      "help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "left"
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "alignment" : "left"
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "module" : {
+      "dark_mode" : false
+    },
+    "heading" : {
+      "alignment" : "center"
+    },
+    "text" : {
+      "alignment" : "left"
+    }
+  }
+} ]

@@ -1,0 +1,515 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text"
+}, {
+  "id" : "slides",
+  "name" : "slides",
+  "display_width" : null,
+  "label" : "Slides",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : "quote",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "slides.image",
+    "name" : "image",
+    "display_width" : null,
+    "label" : "Image",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : false,
+    "show_loading" : false,
+    "type" : "image",
+    "default" : {
+      "size_type" : "auto",
+      "src" : "{{ get_asset_url('../../assets/images/testimony-img.jpg') }}",
+      "alt" : null,
+      "loading" : "disabled"
+    }
+  }, {
+    "id" : "7e54f16a-b148-ebc8-e56c-72513f5fe692",
+    "name" : "stars",
+    "display_width" : null,
+    "label" : "Stars",
+    "required" : false,
+    "locked" : false,
+    "display" : "slider",
+    "min" : 0,
+    "max" : 5,
+    "step" : 1,
+    "type" : "number",
+    "default" : 5
+  }, {
+    "id" : "slides.eyebrow",
+    "name" : "eyebrow",
+    "display_width" : null,
+    "label" : "Eyebrow Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : ""
+  }, {
+    "id" : "quote",
+    "name" : "quote",
+    "display_width" : null,
+    "label" : "Quote",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "\"Bussin' is a theme built with businesses in mind. It is cleanly designed, and has all the right modules to become the perfec for your company!\""
+  }, {
+    "id" : "slides.profile_image",
+    "name" : "profile_image",
+    "display_width" : null,
+    "label" : "Profile Image",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "responsive" : false,
+    "resizable" : false,
+    "show_loading" : false,
+    "type" : "image",
+    "default" : {
+      "size_type" : "auto",
+      "src" : "",
+      "alt" : null,
+      "loading" : "disabled"
+    }
+  }, {
+    "id" : "slides.person_name",
+    "name" : "person_name",
+    "display_width" : null,
+    "label" : "Name",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : ""
+  }, {
+    "id" : "slides.person_title",
+    "name" : "person_title",
+    "display_width" : null,
+    "label" : "Title",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "- Hungry Magazine"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "image" : {
+      "src" : "{{ get_asset_url('../../assets/images/testimony-img.jpg') }}"
+    },
+    "eyebrow" : "",
+    "quote" : "\"Bussin' is perfect for any business that wants to showcase their services or menu in a very attractive way.\"",
+    "profile_image" : {
+      "src" : ""
+    },
+    "person_name" : "",
+    "person_title" : "- Hungry Magazine",
+    "stars" : 5
+  }, {
+    "image" : {
+      "src" : "{{ get_asset_url('../../assets/images/testimony-img.jpg') }}"
+    },
+    "eyebrow" : "",
+    "quote" : "\"Bussin' is perfect for any business that wants to showcase their services or menu in a very attractive way.\"",
+    "profile_image" : {
+      "src" : ""
+    },
+    "person_name" : "Mindy St. Claire",
+    "person_title" : "- Hungry Magazine",
+    "stars" : 5
+  }, {
+    "image" : {
+      "src" : "{{ get_asset_url('../../assets/images/testimony-img.jpg') }}"
+    },
+    "eyebrow" : "",
+    "quote" : "\"Bussin' is perfect for any business that wants to showcase their services or menu in a very attractive way.\"",
+    "profile_image" : {
+      "src" : ""
+    },
+    "person_name" : "",
+    "person_title" : "- Hungry Magazine",
+    "stars" : 5
+  }, {
+    "image" : {
+      "size_type" : "auto",
+      "src" : "{{ get_asset_url('../../assets/images/testimony-img.jpg') }}",
+      "alt" : null,
+      "loading" : "disabled"
+    },
+    "eyebrow" : "",
+    "quote" : "\"Bussin' is a theme built with businesses in mind. It is cleanly designed, and has all the right modules to become the perfec for your company!\"",
+    "profile_image" : {
+      "size_type" : "auto",
+      "src" : "",
+      "alt" : null,
+      "loading" : "disabled"
+    },
+    "person_name" : "",
+    "person_title" : "- Hungry Magazine",
+    "stars" : 5
+  } ]
+}, {
+  "id" : "strings",
+  "name" : "strings",
+  "display_width" : null,
+  "label" : "Strings",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "strings.prev",
+    "name" : "prev",
+    "display_width" : null,
+    "label" : "Previous Button Aria Label",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Previous Slide"
+  }, {
+    "id" : "strings.next",
+    "name" : "next",
+    "display_width" : null,
+    "label" : "Next Button Aria Label",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Next Slide"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "prev" : "Previous Slide",
+    "next" : "Next Slide"
+  }
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.module",
+    "name" : "module",
+    "display_width" : null,
+    "label" : "Module",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.module.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode",
+      "help_text" : "Check if this module appears against a dark background.",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "styles.module.background",
+      "name" : "background",
+      "display_width" : null,
+      "label" : "Slide Text Background",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "desktop_bg.type",
+        "name" : "bg_type",
+        "display_width" : null,
+        "label" : "Background Type",
+        "help_text" : "",
+        "required" : true,
+        "locked" : false,
+        "display" : "select",
+        "placeholder" : "",
+        "choices" : [ [ "none", "None" ], [ "color", "Color" ], [ "gradient", "Gradient" ], [ "image", "Image" ] ],
+        "type" : "choice",
+        "default" : "image"
+      }, {
+        "id" : "styles.module.background.bg_color",
+        "name" : "bg_color",
+        "display_width" : null,
+        "label" : "Background Color",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "desktop_bg.type",
+          "controlling_value_regex" : "color",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "type" : "color",
+        "default" : {
+          "color" : null,
+          "opacity" : 100
+        }
+      }, {
+        "id" : "styles.module.background.bg_gradient",
+        "name" : "bg_gradient",
+        "display_width" : null,
+        "label" : "Background Gradient",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "desktop_bg.type",
+          "controlling_value_regex" : "gradient",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "type" : "gradient",
+        "default" : {
+          "colors" : [ {
+            "color" : {
+              "r" : 0,
+              "g" : 0,
+              "b" : 0,
+              "a" : 1
+            }
+          }, {
+            "color" : {
+              "r" : 255,
+              "g" : 255,
+              "b" : 255,
+              "a" : 1
+            }
+          } ],
+          "side_or_corner" : {
+            "verticalSide" : "BOTTOM",
+            "horizontalSide" : null
+          }
+        }
+      }, {
+        "id" : "styles.module.background.bg_image",
+        "name" : "bg_image",
+        "display_width" : null,
+        "label" : "Background Image",
+        "required" : false,
+        "locked" : false,
+        "visibility" : {
+          "controlling_field" : "desktop_bg.type",
+          "controlling_value_regex" : "image",
+          "operator" : "EQUAL",
+          "access" : null,
+          "hidden_subfields" : null
+        },
+        "type" : "backgroundimage",
+        "default" : {
+          "background_position" : "MIDDLE_CENTER",
+          "background_size" : "cover",
+          "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+        }
+      }, {
+        "id" : "27465475-d447-395c-95cb-a3c5d0fb4b75",
+        "name" : "overlay",
+        "display_width" : null,
+        "label" : "Overlay",
+        "required" : false,
+        "locked" : false,
+        "type" : "color",
+        "default" : {
+          "color" : null,
+          "opacity" : null
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "bg_type" : "image",
+        "bg_color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "bg_gradient" : {
+          "colors" : [ {
+            "color" : {
+              "r" : 0,
+              "g" : 0,
+              "b" : 0,
+              "a" : 1
+            }
+          }, {
+            "color" : {
+              "r" : 255,
+              "g" : 255,
+              "b" : 255,
+              "a" : 1
+            }
+          } ],
+          "side_or_corner" : {
+            "verticalSide" : "BOTTOM",
+            "horizontalSide" : null
+          }
+        },
+        "bg_image" : {
+          "background_position" : "MIDDLE_CENTER",
+          "background_size" : "cover",
+          "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+        },
+        "overlay" : {
+          "color" : null,
+          "opacity" : null
+        }
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : true,
+      "background" : {
+        "bg_type" : "image",
+        "bg_color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "bg_gradient" : {
+          "colors" : [ {
+            "color" : {
+              "r" : 0,
+              "g" : 0,
+              "b" : 0,
+              "a" : 1
+            }
+          }, {
+            "color" : {
+              "r" : 255,
+              "g" : 255,
+              "b" : 255,
+              "a" : 1
+            }
+          } ],
+          "side_or_corner" : {
+            "verticalSide" : "BOTTOM",
+            "horizontalSide" : null
+          }
+        },
+        "bg_image" : {
+          "background_position" : "MIDDLE_CENTER",
+          "background_size" : "cover",
+          "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+        },
+        "overlay" : {
+          "color" : null,
+          "opacity" : null
+        }
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "module" : {
+      "dark_mode" : true,
+      "background" : {
+        "bg_type" : "image",
+        "bg_color" : {
+          "color" : null,
+          "opacity" : 100
+        },
+        "bg_gradient" : {
+          "colors" : [ {
+            "color" : {
+              "r" : 0,
+              "g" : 0,
+              "b" : 0,
+              "a" : 1
+            }
+          }, {
+            "color" : {
+              "r" : 255,
+              "g" : 255,
+              "b" : 255,
+              "a" : 1
+            }
+          } ],
+          "side_or_corner" : {
+            "verticalSide" : "BOTTOM",
+            "horizontalSide" : null
+          }
+        },
+        "bg_image" : {
+          "background_position" : "MIDDLE_CENTER",
+          "background_size" : "cover",
+          "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+        },
+        "overlay" : {
+          "color" : null,
+          "opacity" : null
+        }
+      }
+    }
+  }
+} ]

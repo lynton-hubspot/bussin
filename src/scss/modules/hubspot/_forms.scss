@@ -1,0 +1,69 @@
+.hs-form,
+form {
+  .hs-form-field {
+    position: relative;
+    line-height: 1.2;
+
+    + .hs-form-field {
+      margin-top: 1.5rem;
+    }
+
+    > label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font: var(--labels-font);
+      line-height: 1.5em;
+      color: var(--labels-color);
+
+      .hidden-labels & {
+        @include visually-hidden;
+      }
+    }
+
+    .hs-field-desc {
+      margin-top: -0.25rem;
+      margin-bottom: 0.5rem;
+      padding-left: 0;
+      font: var(--help-font);
+      line-height: 1.5em;
+      color: var(--help-color);
+    }
+
+    .input {
+      margin-top: 0;
+    }
+  }
+
+  .hs-button {
+    display: block;
+    margin-top: 2.8rem;
+    min-width: 180px;
+  }
+
+  .hs-recaptcha {
+    margin: 1em 0;
+  }
+}
+
+.widget-type-form {
+  background-color: var(--default-bg);
+  border: var(--default-border);
+  padding: var(--default-padding);
+
+  .form-title {
+    font: var(--default-title, var(--h3-font));
+    color: var(--default-title-color, var(--h3-color));
+    background-color: var(--default-title-bg);
+    padding: var(--default-title-padding);
+    margin-bottom: 2em;
+  }
+}
+
+@import "forms/inputs";
+@import "forms/error";
+@import "forms/form-columns";
+@import "forms/boxin";
+@import "forms/inset-labels";
+@import "forms/left-labels";
+@import "forms/buttons";
+@import "forms/message";

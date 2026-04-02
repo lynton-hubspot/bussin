@@ -1,0 +1,72 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.reviews {
+  .splide {
+    padding: 0 100px;
+    position: relative;
+    overflow: hidden;
+
+    @media (max-width: 580px) {
+      padding: 0 70px;
+    }
+
+    &__arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+
+      svg {
+        path {
+          stroke: var(--arrows);
+        }
+      }
+
+      @include hover-state() {
+        svg {
+          path {
+            stroke: var(--arrows-hover);
+          }
+        }
+      }
+
+      &--prev {
+        left: 0;
+      }
+
+      &--next {
+        right: 0;
+      }
+    }
+  }
+
+  .review {
+    &__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 30px;
+
+      svg {
+        path {
+          fill: var(--base-color);
+        }
+      }
+
+      h3 {
+        font-size: 24px;
+      }
+
+      @media (max-width: 767px) {
+        flex-direction: column;
+      }
+    }
+
+    &__date {
+      display: block;
+      margin: 30px 0 0;
+      font-size: 0.85em;
+      color: var(--base-color);
+    }
+  }
+}

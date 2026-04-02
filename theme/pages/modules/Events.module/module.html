@@ -1,0 +1,49 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/components.html' as components %}
+
+{%- call components.styles([module.styles.layout.columns, module.styles.layout.row_alignment, module.styles.layout.gutter]) -%}
+  .event__wrapper {
+    {{ fields.variable(module.styles.layout.row_alignment, module.styles.layout.row_alignment, "event-alignment") }}
+  }
+  .event__item {
+    {{ fields.variable(module.styles.layout.columns, 100 / module.styles.layout.columns ~ '%', "event-col") }}
+    {{ fields.variable(module.styles.layout.gutter, module.styles.layout.gutter ~ 'px', "event-gutter") }}
+    {{ fields.variable(module.styles.layout.gutter, module.styles.layout.gutter / 2 ~ 'px', "event-half-gutter") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "event") %}
+  <div class="container">
+    {{ modules.theme_text(module.heading, module.styles.heading, "heading", ctas = false) }}
+  </div>
+  <div class="event__wrapper">
+    {% for question in module.events %}
+      <div class="event__item">
+        {% set href = question.link.url.href %}
+        {% if question.link.url.type is equalto "EMAIL_ADDRESS" %}{% set href = "mailto:" + href %}{% endif %}
+        <a href="{{ href }}" class="event__item--inner"
+          {% if question.link.open_in_new_tab %}target="_blank"{% endif %}
+          {% if question.link.rel %}rel="{{ question.link.rel }}"{% endif %}>
+          <div class="event__item--image" data-aos="fade-up">
+            {{ fields.image_field(question.image) }}
+          </div>
+          <div class="event__item--text" data-aos="fade-up">
+            <h3 class="h4 event__item--title">{{ question.title }}</h3>
+            <h4 class="event__item--meta">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="22" viewBox="0 0 20 22">
+                <g id="Icon_feather-calendar" data-name="Icon feather-calendar" transform="translate(1 1)">
+                  <path id="Path_19001" data-name="Path 19001" d="M6.5,6h14a2,2,0,0,1,2,2V22a2,2,0,0,1-2,2H6.5a2,2,0,0,1-2-2V8a2,2,0,0,1,2-2Z" transform="translate(-4.5 -4)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                  <path id="Path_19002" data-name="Path 19002" d="M24,3V7" transform="translate(-11 -3)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                  <path id="Path_19003" data-name="Path 19003" d="M12,3V7" transform="translate(-7 -3)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                  <path id="Path_19004" data-name="Path 19004" d="M4.5,15h18" transform="translate(-4.5 -7)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                </g>
+              </svg>
+              <span>{{ question.date_time }}</span>
+            </h4>
+            <p class="event__item--description">{{ question.description }}</p>
+          </div>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+{% endcall %}

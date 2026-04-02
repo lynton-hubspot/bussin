@@ -1,0 +1,58 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/components.html' as components %}
+
+{% call modules.module_wrapper(module, "services-slider") %}
+  {% call components.styles([module.styles.image.aspect_ratio]) %}
+    .services-slider {
+      --aspect-ratio: {{ module.styles.image.aspect_ratio }};
+    }
+  {% endcall %}
+
+  {% if module.heading %}
+  {{ modules.theme_text(module.heading, module.styles.heading, "services-slider__heading heading heading--small") }}
+  {% endif %}
+
+  {% if module.styles.slider.type == "rewind" %}
+    {% set slide_type = "slide" %}
+  {% else %}
+    {% set slide_type = module.styles.slider.type %}
+  {% endif %}
+
+  {% set data = {
+    type: slide_type,
+    rewind: true if module.styles.slider.type == "rewind" else false,
+    pagination: false,
+    perPage: module.num_to_show.desktop,
+    perMove: 1,
+    gap: (module.styles.slider.spacing if module.styles.slider.spacing else "50px"),
+    i18n: {
+      prev: module.strings.prev,
+      first: module.strings.first,
+      next: module.strings.next,
+      last: module.strings.last
+    },
+    breakpoints: {
+      "1240": {
+        perPage: module.num_to_show.laptop
+      },
+      "1024": {
+        perPage: module.num_to_show.tablet
+      },
+      "600": {
+        perPage: module.num_to_show.mobile
+      }
+    }
+  } %}
+
+  {% call modules.splide(data) %}
+    {% for slide in module.slides %}
+      <div class="splide__slide click-control-item">
+        <figure>
+          <div class="services-slider__image image-wrapper">
+            {{ fields.image_field(slide.image) }}
+          </div>
+        </figure>
+      </div>
+    {% endfor %}
+  {% endcall %}
+{% endcall %}

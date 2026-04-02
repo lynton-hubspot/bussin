@@ -1,0 +1,21 @@
+@use "sass:map";
+@import "src/scss/mixins/responsive";
+@import "src/scss/variables/misc-variables";
+
+.progress-container {
+  position: fixed;
+  z-index: map.get($layers, top);
+  width: 4px;
+  height: 100%;
+
+  .progress-bar {
+    width: var(--progress-height, 4px);
+    background-color: var(--progress-color, var(--accent-color));
+  }
+}
+
+.hs-inline-edit {
+  .progress-container {
+    position: static;
+  }
+}

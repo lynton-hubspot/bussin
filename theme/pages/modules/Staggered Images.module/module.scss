@@ -1,0 +1,44 @@
+@import "src/scss/mixins/responsive";
+
+.staggered-images {
+  $block: &;
+
+  &__wrapper {
+    column-gap: 60px;
+    column-count: var(--grid-col, 2);
+
+    @include bp(tablet-landscape, true) {
+      column-count: 2;
+    }
+
+    @include bp(tablet, true) {
+      column-count: 1;
+      column-gap: 30px;
+    }
+  }
+
+  &__image {
+    margin-bottom: 60px;
+
+    @include bp(tablet, true) {
+      margin-bottom: 30px;
+    }
+
+    img {
+      box-shadow: var(--box-shadow);
+
+      @include bp(tablet, true) {
+        display: block;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .row-fluid {
+    + .row-fluid {
+      @include bp(tablet) {
+        margin-top: 1.5rem;
+      }
+    }
+  }
+}

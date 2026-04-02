@@ -1,0 +1,14 @@
+{
+  "global" : false,
+  "inline_help_text" : "Tabular content that can contain text, CTAs, an image, and/or a form",
+  "icon" : "../../../assets/icons/modules/tab-section.svg",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 78003992376,
+  "js_assets" : [ {
+    "autoload" : false,
+    "path" : "../../../assets/js/components/TabbedSection.js",
+    "name" : "TabbedSection.js"
+  } ],
+  "label" : "Tabbed Content",
+  "is_available_for_new_content" : true
+}

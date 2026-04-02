@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "inline_help_text" : "A flexible module for the restaurant's menu.",
+  "icon" : "../../../assets/icons/modules/feature-items.svg",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 84822361139,
+  "label" : "Restaurant Menu",
+  "is_available_for_new_content" : true
+}

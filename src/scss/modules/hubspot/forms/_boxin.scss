@@ -1,0 +1,30 @@
+.theme-form {
+  &--boxin {
+    padding-top: var(--padding-top-boxin);
+    padding-right: var(--padding-right-boxin);
+    padding-bottom: var(--padding-bottom-boxin);
+    padding-left: var(--padding-left-boxin);
+    border: var(--boxin-border);
+    border-radius: var(--boxin-radius);
+    background-color: var(--boxin-bg);
+    box-shadow: var(--boxin-shadow);
+  }
+
+  &--button-single {
+    .hs-form {
+      margin-top: 2em;
+
+      .hs-form-field {
+        .hs-input {
+          border-top-left-radius: var(--button-border-radius);
+          border-bottom-left-radius: var(--button-border-radius);
+
+          @include bp(mobile, true) {
+            border-top-left-radius: var(--field-radius);
+            border-bottom-left-radius: var(--field-radius);
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+<!--
+  templateType: section
+  label: Menu
+  description: "Restaurant menu with descriptions and image slider with anchored sections."
+  isAvailableForNewContent: true
+  screenshotPath: ../../assets/screenshots/sections/menu.png
+-->
+
+{% dnd_section, padding={'top': 100,'bottom':100} %}
+  {% dnd_module path='../Modules/Menu',
+    menu_sections=[
+      {
+        'heading': 'Starters',
+        'menu_section_id': 'starters',
+        'items': [
+          {
+            'item_label': 'Menu Item 1',
+            'price': '$8',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 2',
+            'price': '$8',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 3',
+            'price': '$12',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 4',
+            'price': '$12',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 5',
+            'price': '$15',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 6',
+            'price': '$15',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          }
+        ]
+      },
+      {
+        'heading': 'Entrees',
+        'menu_section_id': 'entrees',
+        'items': [
+          {
+            'item_label': 'Menu Item 1',
+            'price': '$8',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 2',
+            'price': '$8',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 3',
+            'price': '$12',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 4',
+            'price': '$12',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 5',
+            'price': '$15',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 6',
+            'price': '$15',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          }
+        ]
+      },
+      {
+        'heading': 'Drinks',
+        'menu_section_id': 'drinks',
+        'items': [
+          {
+            'item_label': 'Menu Item 1',
+            'price': '$8',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 2',
+            'price': '$8',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 3',
+            'price': '$12',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 4',
+            'price': '$12',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 5',
+            'price': '$15',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          }
+        ]
+      },
+      {
+        'heading': 'Desserts',
+        'menu_section_id': 'desserts',
+        'items': [
+          {
+            'item_label': 'Menu Item 1',
+            'price': '$8',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 2',
+            'price': '$8',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          },
+          {
+            'item_label': 'Menu Item 3',
+            'price': '$12',
+            'description': 'Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut'
+          }
+        ]
+      }
+    ]
+  %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

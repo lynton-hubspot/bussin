@@ -1,0 +1,139 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+
+{%- call components.styles([module.styles.module.max_width]) -%}
+  .blog-hero .container__inner {
+    max-width: {{ module.styles.module.max_width + "px" }};
+  }
+{%- endcall -%}
+
+{% if module.hero_content_type == 'blog_info' %}
+  {% call modules.module_wrapper(module, "blog-hero", settings = module.styles.module) %}
+    <span class="blog-hero__background" style="{{ module.styles.module.bg_image.css }};">
+      <span style="background-color: {{ module.styles.module.bg_color.color }};
+                   opacity: {{ module.styles.module.bg_color.opacity }}%;"></span>
+    </span>
+    <div class="container">
+      <div class="container__inner">
+        <h1>{{ blog.public_title }}</h1>
+        <p>{{ blog.description }}</p>
+      </div>
+    </div>
+  {% endcall %}
+{% endif %}
+
+{% if module.hero_content_type == 'custom' %}
+  {% call modules.module_wrapper(module, "blog-hero", settings = module.styles.module) %}
+    <span class="blog-hero__background" style="{{ module.styles.module.bg_image.css }};">
+      <span style="background-color: {{ module.styles.module.bg_color.color }};
+                   opacity: {{ module.styles.module.bg_color.opacity }}%;"></span>
+      </span>
+    <div class="container">
+      <div class="container__inner">
+        {{ module.custom_text }}
+      </div>
+    </div>
+  {% endcall %}
+{% endif %}
+
+{% if module.hero_content_type == 'featured' %}
+  {% call modules.module_wrapper(module, "blog-hero", settings = module.styles.module) %}
+    {% macro featured_resource(resource) %}
+      <span class="blog-hero__background{% if !module.styles.module.bg_image.src %} blog-hero__background--featured{% endif %}" 
+        style="{{ module.styles.module.bg_image.css }};
+               {% if !module.styles.module.bg_image.src %}background-image: url({{ resource.featured_image }});{% endif %}">
+        <span style="background-color: {{ module.styles.module.bg_color.color }};
+                    opacity: {{ module.styles.module.bg_color.opacity }}%;"></span>
+      </span>
+      <div class="container">
+        <article class="container__inner featured-resource">
+          <div class="featured-resource__body">
+            {% if resource.topic_list && module.feature.layout.tags != "none" %}
+              <p class="featured-resource__tag card-tag eyebrow">
+                {% macro tag_link(tag_slug) %}
+                  {% set render_link = resource.parent_blog.absolute_url + '/tag/' + tag_slug %}
+                  {{ render_link }}
+                {% endmacro %}
+                {% if module.feature.layout.tags == "single" %}
+                  <a href="{{ tag_link(resource.topic_list[0].slug) }}">{{ resource.topic_list[0].name }}</a>
+                {% elif module.feature.layout.tags == "all" %}
+                  {% for tag in resource.topic_list %}
+                    <a href="{{ tag_link(tag.slug) }}">{{ tag.name }}</a>{% if not loop.last %} | {% endif %}
+                  {% endfor %}
+                {% endif %}
+              </p>
+            {% endif %}
+
+            <h1 class="featured-resource__title">
+              {% if resource.absolute_url %}
+                {% set url = {"url": {"href": resource.absolute_url}} %}
+                {{ fields.link_field(url, resource.name, class = "click-control-element") }}
+              {% else %}
+                {{ resource.name }}
+              {% endif %}
+            </h1>
+
+            {% if !module.feature.layout.hide_summary %}
+              <div class="featured-resource__summary">
+                {% set max_char = module.styles.featured_post.max_char %}
+                {{ resource.post_list_content|truncatehtml(max_char, "..." , false) }}
+              </div>
+            {% endif %}
+
+            {% if !module.feature.layout.hide_date or !module.feature.layout.hide_author %}
+              <div class="featured-resource__meta">
+                {% if !module.feature.layout.hide_author %}
+                  <p class="featured-resource__meta--author">
+                    By {{ resource.blog_author.display_name }}
+                  </p>
+                {% endif %}
+                {% if !module.feature.layout.hide_date %}
+                  <p class="featured-resource__meta--date">
+                    {{ resource.publish_date_localized }}
+                  </p>
+                {% endif %}
+              </div>
+            {% endif %}
+            
+            {% if module.feature.layout.display_cta %}
+              <p>
+                {{ fields.link_field(url, module.feature.layout.cta_label, class = "button button--secondary") }}
+              </p>
+            {% endif %}
+            
+          </div>
+        </article>
+      </div>
+    {% endmacro %}
+
+    {% set post_num = 1 %}
+
+    {% macro render_posts(posts) %}
+      <div class="featured-resources" data-num="{{ post_num }}">
+        {% for post in posts %}
+          {{ featured_resource(post) }}
+        {% endfor %}
+      </div>
+    {% endmacro %}
+
+    {% set blog = 'default' %}
+
+    {% if module.feature.blog %}
+      {% set blog = module.feature.blog %}
+    {% endif %}
+
+    {% if module.feature.featured_type == "popular" %}
+      {% set pop_posts = blog_popular_posts(blog, post_num, 'popular_past_year') %}
+      {{ render_posts(pop_posts) }}
+    {% elif module.feature.featured_type == "recent" %}
+      {% set rec_posts = blog_recent_posts(blog, post_num) %}
+      {{ render_posts(rec_posts) }}
+    {% elif module.feature.featured_type == "tag" %}
+      {% set tag_posts = blog_recent_tag_posts(blog, module.feature.blog_tag, post_num) %}
+      {{ render_posts(tag_posts) }}
+    {% elif module.feature.featured_type == "manual" %}
+      {% set posts = module.feature.pages %}
+      {{ render_posts(content_by_ids(posts)) }}
+    {% endif %}
+  {% endcall %}
+{% endif %}

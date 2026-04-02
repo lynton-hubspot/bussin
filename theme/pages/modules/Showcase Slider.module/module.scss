@@ -1,0 +1,141 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.services-slider {
+  $block: &;
+
+  --margin-space: calc((100vw - var(--max-width)) / 2);
+
+  max-width: calc(var(--max-width) + var(--margin-space) + 2.5vw);
+  margin-left: auto;
+
+  &__heading {
+    padding-left: 0;
+
+    @include bp(tablet) {
+      padding-left: 0;
+    }
+  }
+
+  .splide {
+    position: relative;
+    padding-left: 0;
+    padding-bottom: 90px;
+
+    @include bp(tablet, true) {
+      padding-left: 0;
+    }
+
+    &__track {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    &__list {
+      padding: 1.5em 0 0 !important;
+    }
+
+    &__arrows {
+      display: flex;
+      position: absolute;
+      bottom: 10px;
+      right: 0;
+      left: auto;
+    }
+
+    &__arrow {
+      svg {
+        path {
+          stroke: var(--arrows);
+        }
+      }
+
+      @include hover-state() {
+        svg {
+          path {
+            stroke: var(--arrows-hover);
+          }
+        }
+      }
+    }
+
+    &__pagination {
+      width: 100%;
+      max-width: 100%;
+      left: 35px;
+
+      @include bp(tablet) {
+        width: calc(100% - 110px - 2.5vw);
+        left: calc(110px + 2.5vw);
+        right: auto;
+      }
+    }
+
+    &__slide {
+      box-sizing: content-box;
+      transition: none;
+      cursor: grabbing !important;
+
+      @include bp(tablet, true) {
+        width: 100% !important;
+        margin-right: 0 !important;
+        transform: none;
+      }
+
+      figure {
+        position: relative;
+        margin: 0;
+        transform: none;
+        transition: all 0.2s linear;
+
+        #{$block}__image {
+          aspect-ratio: var(--aspect-ratio);
+          margin-bottom: 1.5rem;
+          overflow: hidden;
+
+          img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+          }
+        }
+
+        #{$block}__title {
+          a {
+            display: inline-block;
+            background-image: linear-gradient(90deg, var(--h4-color), var(--h4-color));
+            background-size: 0 2px;
+            padding-bottom: 3px;
+          }
+        }
+      }
+
+      &.is-prev {
+        opacity: 0%;
+      }
+
+      &.is-visible {
+        &.is-active {
+          figure {
+            transform: translateY(2.5vw);
+          }
+        }
+
+        &.is-next {
+          figure {
+            transform: translateY(-2.5vw);
+          }
+        }
+      }
+
+      @include hover-state {
+        #{$block}__title {
+          a {
+            color: var(--h4-color);
+            background-size: 100% 2px;
+          }
+        }
+      }
+    }
+  }
+}

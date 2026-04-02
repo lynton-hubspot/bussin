@@ -1,0 +1,46 @@
+{% import '../../macros/modules.html' as modules %}
+
+{% set data = {
+  type: "fade",
+  pagination: false,
+  i18n: {
+    prev: module.strings.prev,
+    next: module.strings.next
+  }
+} %}
+
+<div class="testimonials-slider">
+  {% call modules.splide(data) %}
+    {% for slide in module.slides %}
+      <div class="splide__slide">
+        <div class="splide__slide-image" data-aos="fade-up">
+          {{ fields.image_field(slide.image) }}
+        </div>
+        <div class="splide__slide-text" data-aos="fade-up" data-aos-delay="50">
+          {% call modules.module_wrapper(module, "splide__slide-text--inner") %}
+            {% if slide.stars > 0 %}
+            <p class="stars">
+              {% for star in range(0,slide.stars) %}
+                <svg xmlns="http://www.w3.org/2000/svg" width="17.876" height="17" viewBox="0 0 17.876 17">
+                  <path d="M11.938,3,14.7,8.6l6.176.9-4.469,4.353L17.462,20l-5.524-2.9L6.414,20l1.055-6.149L3,9.5l6.176-.9Z" transform="translate(-3 -3)"/>
+                </svg>              
+              {% endfor %}
+            </p>
+            {% endif %}
+            {% if slide.eyebrow %}<p class="eyebrow">{{ slide.eyebrow }}</p>{% endif %}
+            {% if slide.quote %}<p class="h3">{{ slide.quote }}</p>{% endif %}
+            <div class="splide__slide-meta">
+              {% if dslide.profile_image.src %}
+                {{ fields.image_field(slide.profile_image) }}
+              {% endif %}
+              <p>
+                {% if slide.person_name %}{{ slide.person_name }}{% endif %}{% if slide.person_name and slide.person_title %},{% endif %}
+                {{ slide.person_title }}
+              </p>
+            </div>
+          {% endcall %}
+        </div>
+      </div>
+    {% endfor %}
+  {% endcall %}
+</div>

@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "inline_help_text" : "Simple testimonials in columns.",
+  "icon" : "../../../assets/icons/modules/testimonials-static.svg",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 81300045725,
+  "label" : "Reviews Carousel",
+  "is_available_for_new_content" : true
+}

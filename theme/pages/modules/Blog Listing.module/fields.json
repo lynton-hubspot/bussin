@@ -1,0 +1,312 @@
+[
+  {
+    "id": "items_per_page",
+    "name": "items_per_page",
+    "label": "Items Per Page",
+    "required": true,
+    "locked": false,
+    "type": "number",
+    "default": 4,
+    "suffix": " items",
+    "min": 1
+  },
+  {
+    "name": "filter_tags",
+    "label": "Tags Filter",
+    "required": false,
+    "locked": false,
+    "children": [
+      {
+        "id": "include_tag_filter",
+        "name": "include_tag_filter",
+        "label": "Include Tag Filter",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": true
+      },
+      {
+        "id": "filter_tags.label",
+        "name": "filter_label",
+        "label": "Label",
+        "required": false,
+        "locked": false,
+        "validation_regex": "",
+        "allow_new_line": false,
+        "show_emoji_picker": false,
+        "type": "text",
+        "placeholder": "",
+        "inline_help_text": "",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "include_tag_filter",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": "Tags"
+      },
+      {
+        "id" : "filter_tags.picklist",
+        "name" : "picklist",
+        "label" : "Tag Picklist",
+        "required" : false,
+        "locked" : false,
+        "tag_value" : "SLUG",
+        "type" : "tag",
+        "inline_help_text": "Select blog tags you want included in the filter. If no tags are selected then all blog tags will be added to the filter (only tags that are included in at least 1 post will be shown)",
+        "occurrence": {
+          "min": null,
+          "max": null,
+          "sorting_label_field": null,
+          "default": null
+        },
+        "visibility": {
+          "controlling_field": "include_tag_filter",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default" : null
+      },
+      {
+        "id": "filter_tags.display_in_thumbnail",
+        "name": "display_in_thumbnail",
+        "label": "Display in thumbnail?",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "visibility": {
+          "controlling_field": "include_tag_filter",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": true
+      },
+      {
+        "id": "dropdown_filters",
+        "name": "dropdown_filters",
+        "label": "Dropdown Filter",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Check this to make filter into a dropdown. This is suggested if you have more than 4-5 tags in your filter.",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "include_tag_filter",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": false
+      },
+      {
+        "name": "multiselect_filters",
+        "label": "Allow Multiselect",
+        "required": false,
+        "locked": false,
+        "type": "boolean",
+        "inline_help_text": "Check this to allow multiple options of the filter to be selected.",
+        "help_text": "",
+        "visibility": {
+          "controlling_field": "dropdown_filters",
+          "operator": "EQUAL",
+          "controlling_value_regex": true
+        },
+        "default": false
+      }
+    ],
+    "type": "group",
+    "inline_help_text": "",
+    "help_text": "",
+    "default": {}
+  },
+  {
+    "id": "strings",
+    "name": "strings",
+    "label": "Strings",
+    "required": false,
+    "locked": false,
+    "type": "group",
+    "children": [
+      {
+        "id": "view_all",
+        "name": "view_all",
+        "label": "View All",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "View All"
+      },
+      {
+        "id": "load_more",
+        "name": "load_more",
+        "label": "Load More",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Load More"
+      },
+      {
+        "id": "search_label",
+        "name": "search_label",
+        "label": "Search Label",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Search Blog"
+      },
+      {
+        "id": "submit_search_label",
+        "name": "submit_search_label",
+        "label": "Search Submit Screen Reader Text",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Submit Search"
+      },
+      {
+        "id": "clear_search_label",
+        "name": "clear_search_label",
+        "label": "Search Clear Screen Reader Text",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Clear Search"
+      },
+      {
+        "id": "no_results_message",
+        "name": "no_results_message",
+        "label": "No Results Message",
+        "required": true,
+        "locked": false,
+        "type": "richtext",
+        "default": "<p>No results found.</p>"
+      },
+      {
+        "id": "skip_filters",
+        "name": "skip_filters",
+        "label": "Skip Filters",
+        "required": true,
+        "locked": false,
+        "type": "text",
+        "default": "Skip Filters"
+      }
+    ],
+    "help_text": "Text strings used within the module such as button text, input placeholders, and screen reader text.",
+    "default": {
+      "load_more": "Load More",
+      "view_all": "All",
+      "search_label": "Search",
+      "no_results_message": "<p>No results found.</p>",
+      "skip_filters": "Skip Filters"
+    }
+  },
+  {
+    "name": "styles",
+    "label": "Styles",
+    "children": [
+      {
+        "name": "listing",
+        "label": "Listing",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "button_color",
+            "label": "Button Color",
+            "required": false,
+            "locked": false,
+            "display": "select",
+            "inline_help_text": "",
+            "help_text": "",
+            "choices": [
+              [
+                "primary",
+                "Primary"
+              ],
+              [
+                "secondary",
+                "Secondary"
+              ],
+              [
+                "text-link",
+                "Text Link"
+              ]
+            ],
+            "type": "choice",
+            "placeholder": "",
+            "default": "secondary"
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      },
+      {
+        "name": "resource",
+        "label": "Resource",
+        "required": false,
+        "locked": false,
+        "children": [
+          {
+            "name": "image",
+            "label": "Image",
+            "required": false,
+            "locked": false,
+            "children": [
+              {
+                "name": "aspect_ratio",
+                "label": "Aspect Ratio",
+                "required": false,
+                "locked": false,
+                "display": "select",
+                "inline_help_text": "",
+                "help_text": "",
+                "choices": [
+                  [
+                    "1/1",
+                    "1:1"
+                  ],
+                  [
+                    "3/2",
+                    "3:2"
+                  ],
+                  [
+                    "4/2",
+                    "4:2"
+                  ],
+                  [
+                    "5/4",
+                    "5:4"
+                  ],
+                  [
+                    "4/5",
+                    "4:5"
+                  ],
+                  [
+                    "2/3",
+                    "2:3"
+                  ]
+                ],
+                "type": "choice",
+                "placeholder": "",
+                "default": "1/1"
+              }
+            ],
+            "type": "group",
+            "inline_help_text": "",
+            "help_text": "",
+            "default": {}
+          }
+        ],
+        "type": "group",
+        "inline_help_text": "",
+        "help_text": "",
+        "default": {}
+      }
+    ],
+    "type": "group",
+    "tab": "STYLE"
+  }
+]

@@ -1,0 +1,250 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : ""
+}, {
+  "id" : "image",
+  "name" : "image",
+  "display_width" : null,
+  "label" : "Image",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : "image",
+    "default" : 4
+  },
+  "responsive" : false,
+  "resizable" : true,
+  "show_loading" : false,
+  "type" : "image",
+  "default" : [ {
+    "size_type" : "auto",
+    "src" : "{{ get_asset_url('../../assets/images/about-img1-1.jpg') }}",
+    "alt" : null,
+    "width" : 570,
+    "height" : 560,
+    "loading" : "lazy"
+  }, {
+    "size_type" : "auto",
+    "src" : "{{ get_asset_url('../../assets/images/about-img2-1.jpg') }}",
+    "alt" : null,
+    "width" : 570,
+    "height" : 560,
+    "loading" : "lazy"
+  }, {
+    "size_type" : "auto",
+    "src" : "{{ get_asset_url('../../assets/images/about-img3.jpg') }}",
+    "alt" : null,
+    "width" : 570,
+    "height" : 560,
+    "loading" : "lazy"
+  }, {
+    "size_type" : "auto",
+    "src" : "{{ get_asset_url('../../assets/images/about-img4.jpg') }}",
+    "alt" : null,
+    "width" : 570,
+    "height" : 560,
+    "loading" : "lazy"
+  } ]
+}, {
+  "id" : "layout",
+  "name" : "layout",
+  "display_width" : null,
+  "label" : "Layout",
+  "help_text" : "Change how many images to show per row.",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "layout.per_row",
+    "name" : "per_row",
+    "display_width" : null,
+    "label" : "Images Per Row",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "slider",
+    "min" : 2,
+    "max" : 4,
+    "step" : 1,
+    "type" : "number",
+    "default" : 2
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "per_row" : 2
+  }
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.images",
+    "name" : "images",
+    "display_width" : null,
+    "label" : "Images",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.images.animation",
+      "name" : "animation",
+      "display_width" : null,
+      "label" : "Animation",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : true,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "none", "None" ], [ "in", "Fade In" ], [ "up", "Fade In Up" ], [ "right", "Fade In Right" ], [ "down", "Fade In Down" ], [ "left", "Fade In Left" ] ],
+      "type" : "choice",
+      "default" : "in"
+    }, {
+      "id" : "styles.images.box_shadow",
+      "name" : "box_shadow",
+      "display_width" : null,
+      "label" : "Box Shadow (on images)",
+      "help_text" : "",
+      "inline_help_text" : "<br>Override the theme default box shadow on the images.",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "styles.images.box_shadow.color",
+        "name" : "color",
+        "display_width" : null,
+        "label" : "Color",
+        "required" : false,
+        "locked" : false,
+        "type" : "color",
+        "default" : {
+          "color" : null,
+          "opacity" : 16
+        }
+      }, {
+        "id" : "styles.images.box_shadow.offset_x",
+        "name" : "offset_x",
+        "display_width" : "half_width",
+        "label" : "Offset X",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "min" : 0,
+        "max" : 100,
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number",
+        "default" : 0
+      }, {
+        "id" : "styles.images.box_shadow.offset_y",
+        "name" : "offset_y",
+        "display_width" : "half_width",
+        "label" : "Offset Y",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "min" : 0,
+        "max" : 100,
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number",
+        "default" : 0
+      }, {
+        "id" : "styles.images.box_shadow.blur_radius",
+        "name" : "blur_radius",
+        "display_width" : "half_width",
+        "label" : "Blur Radius",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "min" : 0,
+        "max" : 100,
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number",
+        "default" : 0
+      }, {
+        "id" : "styles.images.box_shadow.spread_radius",
+        "name" : "spread_radius",
+        "display_width" : "half_width",
+        "label" : "Spread Radius",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "min" : 0,
+        "max" : 100,
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number",
+        "default" : 0
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "color" : {
+          "color" : null,
+          "opacity" : 16
+        },
+        "offset_x" : 0,
+        "offset_y" : 0,
+        "blur_radius" : 0,
+        "spread_radius" : 0
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "animation" : "in",
+      "box_shadow" : {
+        "color" : {
+          "color" : null,
+          "opacity" : 16
+        },
+        "offset_x" : 0,
+        "offset_y" : 0,
+        "blur_radius" : 0,
+        "spread_radius" : 0
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "images" : {
+      "animation" : "in",
+      "box_shadow" : {
+        "color" : {
+          "color" : null,
+          "opacity" : 16
+        },
+        "offset_x" : 0,
+        "offset_y" : 0,
+        "blur_radius" : 0,
+        "spread_radius" : 0
+      }
+    }
+  }
+} ]

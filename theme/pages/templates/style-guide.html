@@ -1,0 +1,60 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: false
+  label: "Style Guide"
+-->
+
+{% set template_body_classes = 'style-guide' %}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "body" %}
+    {% dnd_section padding={'top': 50, 'bottom': 100} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text", label="Theme Rich Text",
+              eyebrow="",
+              heading="H1: Style Guide",
+              heading_level="h1",
+              subheading="<b>Sub-Heading:</b>This is a basic example page designed to demonstrate the site's global styles. It should not be used for any actual page.",
+              text="<h2>H2: The Quick Brown Fox Jumps Over The Lazy Dog.</h2><h3>H3: The Quick Brown Fox Jumps Over The Lazy Dog.</h3><p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, <a href='#'>sed diam nonumy eirmod</a> tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est. Lorem ipsum dolor sit amet</p><h4>H4: The Quick Brown Fox Jumps Over The Lazy Dog.</h4><h5>H5: The Quick Brown Fox Jumps Over The Lazy Dog.</h5><ul><li>Bullet Lorem Ipsum</li><li>Bullet Lorem Ipsum</li><li>Bullet Lorem Ipsum</li></ul><h6>H6: The Quick Brown Fox Jumps Over The Lazy Dog.</h6>",
+              add_cta=true,
+              cta=[
+              {
+                "color": "primary",
+                "text": "Primary CTA"
+              },
+              {
+                "color": "secondary",
+                "text": "Secondary CTA"
+              },
+              {
+                "color": "text-link",
+                "text": "Text Link CTA"
+              }
+            ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-offset-decor.html' %}
+    {% include_dnd_partial path='../sections/header-image.html' %}
+    {% include_dnd_partial path='../sections/copy-with-bg.html' %}
+    {% include_dnd_partial path='../sections/testimonial-slider.html' %}
+    {% include_dnd_partial path='../sections/events.html' %}
+    {% include_dnd_partial path='../sections/faq.html' %}
+    {% include_dnd_partial path='../sections/form-section.html' %}
+    {% include_dnd_partial path='../sections/tabs.html' %}
+    {% include_dnd_partial path='../sections/reviews-carousel.html' %}
+    {% include_dnd_partial path='../sections/showcase-favorites.html' %}
+    {% include_dnd_partial path='../sections/two-col-text-only.html' %}
+    {% include_dnd_partial path='../sections/full-width-two-column-form.html' %}
+    {% include_dnd_partial path='../sections/two-col-image-left.html' %}
+
+    {% include_dnd_partial path='../sections/footer-locations.html' %}
+    {% include_dnd_partial path='../sections/footer-form.html' %}
+  {% end_dnd_area %}
+{% endblock %}

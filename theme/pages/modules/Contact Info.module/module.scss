@@ -1,0 +1,39 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/misc";
+
+.contact-info {
+  &__map {
+    @include bp-between(tablet, tablet-landscape) {
+      width: 50%;
+    }
+
+    iframe {
+      width: 100%;
+    }
+  }
+
+  &__text {
+    @include unlist;
+
+    h4 {
+      font-size: 0.85em;
+      line-height: 1;
+    }
+
+    .subheading {
+      display: block;
+      line-height: 1.35;
+      margin-top: 0.25em;
+    }
+
+    li + li {
+      margin-top: 1.5em;
+    }
+
+    &-wrapper {
+      @include bp-between(tablet, tablet-landscape) {
+        display: block;
+      }
+    }
+  }
+}

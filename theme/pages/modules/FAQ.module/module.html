@@ -1,0 +1,27 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/components.html' as components %}
+
+{%- call components.styles([module.styles.layout.columns, module.styles.layout.row_alignment, module.styles.layout.gutter]) -%}
+  .faq__wrapper {
+    {{ fields.variable(module.styles.layout.row_alignment, module.styles.layout.row_alignment, "faq-alignment") }}
+  }
+  .faq__item {
+    {{ fields.variable(module.styles.layout.columns, 100 / module.styles.layout.columns ~ '%', "faq-col") }}
+    {{ fields.variable(module.styles.layout.gutter, module.styles.layout.gutter ~ 'px', "faq-gutter") }}
+    {{ fields.variable(module.styles.layout.gutter, module.styles.layout.gutter / 2 ~ 'px', "faq-half-gutter") }}
+  }
+{%- endcall -%}
+
+{% call modules.module_wrapper(module, "faq") %}
+  <div class="container">
+    {{ modules.theme_text(module.heading, module.styles.heading, "heading") }}
+  </div>
+  <div class="faq__wrapper">
+    {% for qa in module.questions %}
+      <div class="faq__item">
+        <h3 class="h4 faq__item--question">{{ qa.question }}</h3>
+        <div class="faq__item--answer">{{ qa.answer }}</div>
+      </div>
+    {% endfor %}
+  </div>
+{% endcall %}

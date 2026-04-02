@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.faq__wrapper{display:flex;width:100%;max-width:var(--max-width);margin-left:auto;margin-right:auto;flex-wrap:wrap;justify-content:var(--faq-alignment,flex-basis)}@media not screen and (min-width:768px){.faq__wrapper{width:90%;display:block;max-width:550px;margin:0 auto}}.faq__item{flex-basis:var(--faq-col,33.33%);padding:0 var(--faq-half-gutter,20px) var(--faq-gutter,40px)}@media not screen and (min-width:1024px){.faq__item{flex-basis:50%;padding:0 15px 30px}}@media not screen and (min-width:768px){.faq__item{padding:0}.faq__item+.faq__item{margin-top:1.5rem}}.faq__item--answer{margin-top:1rem;font-size:.85em}@media not screen and (min-width:1280px){.faq__item--answer{font-size:1em}}@media not screen and (min-width:768px){.faq__item--answer{margin-top:.5rem}}

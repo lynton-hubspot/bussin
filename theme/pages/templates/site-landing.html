@@ -1,0 +1,34 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/landing.png
+  label: "Landing"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top", no_wrapper=true %}
+{% endblock %}
+
+{% set template_body_classes  = 'no-site-sidebar' %}
+
+{% block header %}
+  {% dnd_area "header" %}
+    {% dnd_section padding={'top': 0, 'bottom': 0} %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+
+    {% include_dnd_partial path='../sections/full-width-two-column-form.html' %}
+    {% include_dnd_partial path='../sections/two-col-images-text-staggered.html' %}
+    {% include_dnd_partial path='../sections/reviews-carousel.html' %}
+    {% include_dnd_partial path='../sections/footer-locations.html' %}
+    {% include_dnd_partial path='../sections/footer-form.html' %}
+
+  {% end_dnd_area %}
+{% endblock %}

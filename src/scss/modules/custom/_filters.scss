@@ -1,0 +1,338 @@
+@use "sass:map";
+
+.filters {
+  $block: &;
+
+  font: var(--h6-font);
+
+  @include bp(tablet) {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &__wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__item {
+      background-image: linear-gradient(var(--h4-color), var(--h4-color)) !important;
+      background-position: 0 100%;
+      background-size: 0 2px;
+      transition: background 300ms ease;
+
+      @include hover-state('active') {
+        background-size: 100% 2px;
+      }
+
+      &--search {
+        margin-left: auto;
+        width: calc((100% + 3rem) / 3 - var(--gutter));
+        min-width: 250px;
+
+        input[type=search] {
+          &::-ms-clear {
+            display: none;
+            border-right: 0;
+          }
+
+          &::-ms-reveal {
+            display: none;
+          }
+
+          &::-webkit-search-decoration,
+          &::-webkit-search-cancel-button,
+          &::-webkit-search-results-button,
+          &::-webkit-search-results-decoration {
+            display: none;
+          }
+        }
+      }
+
+      &--label {
+        margin-right: 10px;
+      }
+    }
+
+    .select-nav {
+      margin-right: 30px;
+    }
+  }
+
+  &__item {
+    @include bp(tablet-landscape, true) {
+      margin: 1em 0;
+      display: block;
+    }
+
+    &--reset {
+      @include un-button;
+
+      margin-right: 25px;
+      font: var(--h6-font);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 1.9px;
+      text-transform: uppercase;
+
+      &[disabled] {
+        cursor: auto;
+      }
+    }
+
+    &--search {
+      .search-form {
+        &__inner {
+          width: 100%;
+        }
+
+        &__input {
+          font-size: 13px;
+          font-weight: 400;
+          letter-spacing: 1.9px;
+          text-transform: uppercase;
+        }
+
+        &__clear {
+          @include un-button;
+
+          position: relative;
+          display: block;
+          box-sizing: content-box;
+          width: 25px;
+          height: var(--input-height);
+          padding-right: 1em;
+          margin-right: 0.5em;
+
+          &::before,
+          &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            height: 0;
+            border-top: 2px solid var(--base-color);
+            width: 18px;
+            margin: auto;
+            transition: .4s;
+            transition-property: transform,border-color;
+          }
+
+          &::before {
+            transform: rotate(45deg);
+          }
+
+          &::after {
+            transform: rotate(-45deg);
+          }
+
+          @include hover-state {
+            &::before,
+            &::after {
+              border-color: var(--links-hover);
+            }
+          }
+        }
+
+        &__submit {
+          margin-right: 1em;
+        }
+      }
+    }
+  }
+}
+
+.select-nav {
+  $block: &;
+
+  position: relative;
+
+  + .select-nav {
+    @include bp(tablet-landscape, true) {
+      margin-top: 1rem;
+    }
+  }
+
+  &__toggle {
+    @include un-button;
+
+    font: var(--h6-font);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1.9px;
+    text-transform: uppercase;
+
+    svg {
+      width: 22px;
+      stroke: var(--h6-color);
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+  }
+
+  &__options {
+    @include unlist;
+
+    padding-left: 0;
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.5rem);
+    box-shadow: var(--box-shadow);
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-1.5em);
+    transition: 0.2s;
+    transition-property: opacity, transform;
+    z-index: map.get($layers, top);
+    text-align: left;
+    background-color: white;
+    max-height: 70vh;
+    overflow-y: auto;
+    width: 100%;
+    border: var(--borders);
+    padding: 1rem !important;
+
+    @include bp(tablet-portrait) {
+      width: max-content;
+      max-width: 300px;
+    }
+
+    #{$block}--active & {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    button,
+    label {
+      display: block;
+      cursor: pointer;
+      color: var(--child-link-color);
+      font: var(--child-link-font);
+      text-transform: var(--child-link-transform);
+      letter-spacing: var(--child-link-letter-spacing);
+    }
+
+    button {
+      @include un-button;
+      @include underline-hover(--h6-color);
+    }
+
+    label {
+      display: flex;
+
+      @include hover-state {
+        color: var(--link-hover);
+      }
+    }
+  }
+
+  li {
+    + li {
+      margin-top: 1em;
+    }
+
+    @include hover-state {
+      color: var(--accent-color);
+    }
+  }
+}
+
+.link-nav {
+  $block: &;
+
+  position: relative;
+
+  &__toggle {
+    @include un-button;
+
+    font: var(--h6-font);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+    svg {
+      width: 22px;
+      stroke: var(--h6-color);
+      vertical-align: middle;
+    }
+
+    @include bp(tablet-landscape) {
+      display: none;
+    }
+  }
+
+  &__options {
+    @include unlist;
+
+    display: flex;
+    width: 100%;
+    min-width: min-content;
+    text-align: left;
+
+    li {
+      button {
+        @include un-button;
+
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 1.9px;
+        text-transform: uppercase;
+        margin-right: 2em;
+        padding-bottom: 3px;
+        white-space: nowrap;
+        padding: 8px 0;
+        background-size: 0 2px;
+
+        @include underline-hover(--accent-color);
+
+        &.active {
+          color: var(--link-color);
+        }
+
+        &:hover,
+        &.active {
+          background-size: 100% 2px;
+        }
+      }
+    }
+  }
+
+  @include bp(tablet-landscape, true) {
+    #{$block} {
+      opacity: 1;
+      visibility: visible;
+      position: absolute;
+      display: block;
+      background-color: white;
+      z-index: map.get($layers, top);
+      padding: 1rem;
+      margin-top: 1rem;
+      border: var(--borders);
+
+      &:not(#{$block}--active) {
+        opacity: 0;
+        visibility: none;
+      }
+
+      li {
+        + li {
+          margin-top: 0.5rem;
+        }
+
+        button {
+          font: var(--base-font);
+        }
+      }
+    }
+  }
+}

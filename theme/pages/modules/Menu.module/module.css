@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.menu__section+.menu__section{margin-top:5rem;padding-top:5rem;border-top:var(--borders)}.menu__items{margin-top:3rem;display:-ms-grid;display:grid}@media (max-width:1024px){.menu__items{-ms-grid-columns:(minmax(0,1fr))[2];grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:580px){.menu__items{-ms-grid-columns:minmax(0,1fr);grid-template-columns:repeat(1,minmax(0,1fr));grid-gap:30px}}.menu__item--title{display:flex;justify-content:space-between;align-items:flex-end}.menu__item--title h3+h3{margin-left:1rem}.menu__item--description{margin-top:.5rem}

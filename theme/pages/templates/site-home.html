@@ -1,0 +1,57 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/home.png
+  label: "Home"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% include_dnd_partial path='../sections/hero-full.html' %}
+
+    {% dnd_section
+        padding={'top': 100, 'bottom': 100} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Theme Rich Text",
+                        eyebrow="",
+                        heading="Bussin' is a flexible, drag and drop website builder for any food and restaurant industry.",
+                        heading_level="h1",
+                        subheading="The powerful drag & drop builder gives you everything you need, while the various customization options allow you to create a stunning website with ease.",
+                        text="",
+                        add_cta=true,
+                        cta=[
+                          {
+                            'color': 'secondary',
+                            'text': 'Our Story',
+                            'link': {
+                              'url': {
+                                'href': 'https://themes.lyntonweb.com/bussin/about'
+                              }
+                            }
+                          }
+                        ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/showcase-favorites.html' %}
+    {% include_dnd_partial path='../sections/testimonial-slider.html' %}
+
+    {% include_dnd_partial path='../sections/header-image.html' %}
+    {% include_dnd_partial path='../sections/copy-with-bg.html' %}
+
+    {% include_dnd_partial path='../sections/footer-locations.html' %}
+    {% include_dnd_partial path='../sections/footer-form.html' %}
+
+  {% end_dnd_area %}
+{% endblock %}

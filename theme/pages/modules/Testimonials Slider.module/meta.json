@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "inline_help_text" : "A full width two-column slider of testimonials with image in one column and quote text in the other.",
+  "icon" : "../../../assets/icons/modules/testimonials-slider.svg",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 78000462505,
+  "label" : "Testimonials Slider",
+  "is_available_for_new_content" : true
+}

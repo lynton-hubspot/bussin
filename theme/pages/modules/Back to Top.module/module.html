@@ -1,0 +1,22 @@
+{% import '../../macros/components.html' as components %}
+
+{%- call components.styles([module.styles.text_color.color,module.styles.bg_color.color]) -%}
+  .to-top {
+    {{ fields.variable(module.styles.text_color.color fields.field_color(module.styles.text_color), "to-top-text-color") }}
+    {{ fields.variable(module.styles.bg_color.color, fields.field_color(module.styles.bg_color), "to-top-bg-color") }}
+  }
+{%- endcall -%}
+
+{% unless module.remove %}
+  <a href="#top" class="to-top">
+    <span class="to-top--arrow">
+      <svg xmlns="http://www.w3.org/2000/svg" width="75.95" height="7.414" viewBox="0 0 75.95 7.414">
+        <g id="Icon_feather-arrow-up" data-name="Icon feather-arrow-up" transform="translate(82.95 -6.793) rotate(90)">
+          <path id="Path_9" data-name="Path 9" d="M18,82.45V7.5" transform="translate(-7.5)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+          <path id="Path_10" data-name="Path 10" d="M7.5,10.5l3-3,3,3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+        </g>
+      </svg>  
+    </span>
+    <span>{{ module.text }}</span>
+  </a>
+{% endunless %}

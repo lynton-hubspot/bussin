@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+@media (min-width:768px){@media not screen and (min-width:1024px){.contact-info__map{width:50%}}}.contact-info__map iframe{width:100%}.contact-info__text{padding-left:0;margin:0}.contact-info__text li{display:block;padding-left:0}.contact-info__text li+li{margin-top:0}.contact-info__text li::before{display:none}.contact-info__text h4{font-size:.85em;line-height:1}.contact-info__text .subheading{display:block;line-height:1.35;margin-top:.25em}.contact-info__text li+li{margin-top:1.5em}@media (min-width:768px){@media not screen and (min-width:1024px){.contact-info__text-wrapper{display:block}}}

@@ -1,0 +1,37 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: ../../assets/screenshots/templates/locations.png
+  label: "Contact / Locations"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% block globals %}
+  {% module "back_to_top" path="../modules/Back to Top", label="Back to Top" %}
+{% endblock %}
+
+{% block body %}
+  {% dnd_area "main_content" %}
+    {% dnd_section padding={'top':80, 'bottom':45} %}
+      {% dnd_module path='../modules/Theme Rich Text',
+        eyebrow='',
+        heading='Locations',
+        heading_level='h1',
+        text='',
+        styles={
+          'text': {
+            'alignment': 'center'
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+    {% include_dnd_partial path='../sections/contact.html' %}
+
+    {% include_dnd_partial path='../sections/form-section.html' %}
+
+    {% include_dnd_partial path='../sections/footer-form.html' %}
+  {% end_dnd_area %}
+{% endblock %}

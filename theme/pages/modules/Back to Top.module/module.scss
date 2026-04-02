@@ -1,0 +1,45 @@
+@use "sass:map";
+@import "src/scss/mixins/responsive";
+@import "src/scss/variables/misc-variables";
+
+.to-top {
+  position: fixed;
+  z-index: map.get($layers, top);
+  bottom: 200px;
+  right: -70px;
+  transform: rotate(-90deg);
+  padding: 1rem 1.5rem;
+  background-color: var(--to-top-bg-color, rgba(255,255,255,0.5));
+  font-size: 0.45em;
+  font-weight: 300;
+  line-height: 1em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--to-top-text-color, var(--base-color));
+  display: flex;
+  flex-direction: row-reverse;
+  border-radius: 40px;
+
+  svg {
+    path {
+      stroke: var(--to-top-text-color, var(--base-color));
+    }
+  }
+
+  @include bp(menu-break, true) {
+    right: -65px;
+    padding: 0.5rem 1rem;
+  }
+
+  @include bp(tablet-landscape, true) {
+    display: none;
+  }
+
+  &--arrow {
+    margin-left: 15px;
+  }
+
+  &:not(.show) {
+    opacity: 0%;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "inline_help_text" : "Dynamically generated posts related to the content of the current page.",
+  "icon" : "../../../assets/icons/modules/related-posts.svg",
+  "host_template_types" : [ "PAGE", "BLOG_POST", "BLOG_LISTING" ],
+  "module_id" : 78002952320,
+  "label" : "Related Posts",
+  "is_available_for_new_content" : true
+}

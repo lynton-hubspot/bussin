@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.reviews .splide{padding:0 100px;position:relative;overflow:hidden}@media (max-width:580px){.reviews .splide{padding:0 70px}}.reviews .splide__arrow{position:absolute;top:50%;transform:translateY(-50%)}.reviews .splide__arrow svg path{stroke:var(--arrows)}.reviews .splide__arrow:focus-visible svg path,.reviews .splide__arrow:hover svg path{stroke:var(--arrows-hover)}.reviews .splide__arrow--prev{left:0}.reviews .splide__arrow--next{right:0}.reviews .review__meta{display:flex;align-items:center;justify-content:space-between;margin:0 0 30px}.reviews .review__meta svg path{fill:var(--base-color)}.reviews .review__meta h3{font-size:24px}@media (max-width:767px){.reviews .review__meta{flex-direction:column}}.reviews .review__date{display:block;margin:30px 0 0;font-size:.85em;color:var(--base-color)}

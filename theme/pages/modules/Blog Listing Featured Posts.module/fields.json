@@ -1,0 +1,550 @@
+[ {
+  "id" : "39f91d20-26d6-e72e-1113-937efd4a5040",
+  "name" : "hero_content_type",
+  "display_width" : null,
+  "label" : "Hero Content Type",
+  "inline_help_text" : "<b>Featured Post:</b> Pulling the featured post based on the selection with the fields below (fields will be populated once selected).<br>\n<b>Blog Info:</b> Dynamic content pulled from your blog settings. (Public Title & Meta Description)<br>\n<b>Custom:</b> Completely custom rich text.",
+  "required" : false,
+  "locked" : false,
+  "display" : "radio",
+  "choices" : [ [ "featured", "Featured Post" ], [ "blog_info", "Blog Info" ], [ "custom", "Custom" ] ],
+  "type" : "choice",
+  "default" : "featured"
+}, {
+  "id" : "81ca4d42-f7f0-43db-6561-bd6aabfaa812",
+  "name" : "feature",
+  "display_width" : null,
+  "label" : "Feature",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : "39f91d20-26d6-e72e-1113-937efd4a5040",
+    "controlling_value_regex" : "featured",
+    "operator" : "EQUAL",
+    "access" : null,
+    "hidden_subfields" : null
+  },
+  "children" : [ {
+    "id" : "featured_type",
+    "name" : "featured_type",
+    "display_width" : null,
+    "label" : "Featured Type",
+    "help_text" : "",
+    "inline_help_text" : "Choose where you want the posts to be pulled in from (manually entered, most recent or popular posts, or from a particular blog tag).",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "manual", "Manual Select" ], [ "recent", "Recent" ], [ "popular", "Popular" ], [ "tag", "Tag" ] ],
+    "type" : "choice",
+    "default" : "recent"
+  }, {
+    "id" : "blog",
+    "name" : "blog",
+    "display_width" : null,
+    "label" : "Blog",
+    "help_text" : "",
+    "inline_help_text" : "Blog to pull posts from. If unselected will pull posts from the listing page the module is currently on.",
+    "required" : false,
+    "locked" : false,
+    "placeholder" : "",
+    "type" : "blog"
+  }, {
+    "id" : "blog_tag",
+    "name" : "blog_tag",
+    "display_width" : null,
+    "label" : "Blog Tag",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "featured_type",
+      "controlling_value_regex" : "tag",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "placeholder" : "",
+    "tag_value" : "SLUG",
+    "type" : "tag"
+  }, {
+    "id" : "pages",
+    "name" : "pages",
+    "display_width" : null,
+    "label" : "Pages",
+    "help_text" : "Pulls data from the selected page. (Only select Blog post pages. Landing and Website pages likely won't have all the necessary information for display)",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 3,
+      "max" : 4,
+      "sorting_label_field" : null,
+      "default" : 4
+    },
+    "visibility" : {
+      "controlling_field" : "featured_type",
+      "controlling_value_regex" : "manual",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "placeholder" : "Page to pull from",
+    "type" : "page",
+    "default" : [ ]
+  }, {
+    "id" : "layout",
+    "name" : "layout",
+    "display_width" : null,
+    "label" : "Layout",
+    "help_text" : "Choose how many posts to show and what content to display.",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "layout.tags",
+      "name" : "tags",
+      "display_width" : null,
+      "label" : "Tags",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "radio",
+      "placeholder" : "",
+      "choices" : [ [ "none", "Display no tags" ], [ "single", "Display one tag" ], [ "all", "Display all tags" ] ],
+      "type" : "choice",
+      "default" : "single"
+    }, {
+      "id" : "4dfa4282-f58d-c66d-de54-e825b74b4bb4",
+      "name" : "hide_summary",
+      "display_width" : null,
+      "label" : "Hide Summary",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "layout.hide_author",
+      "name" : "hide_author",
+      "display_width" : null,
+      "label" : "Hide Author",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "layout.hide_date",
+      "name" : "hide_date",
+      "display_width" : null,
+      "label" : "Hide Date",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "db54a82a-0e67-d95f-e371-cefb925639be",
+      "name" : "display_cta",
+      "display_width" : null,
+      "label" : "Display CTA",
+      "required" : false,
+      "locked" : false,
+      "display" : "toggle",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "24ee5e16-898a-771b-de44-54889fd1de5a",
+      "name" : "cta_label",
+      "display_width" : null,
+      "label" : "CTA Label",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "visibility" : {
+        "controlling_field" : "db54a82a-0e67-d95f-e371-cefb925639be",
+        "controlling_value_regex" : "true",
+        "operator" : "EQUAL",
+        "access" : null,
+        "hidden_subfields" : null
+      },
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text",
+      "default" : "Read More"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "tags" : "single",
+      "hide_summary" : false,
+      "hide_author" : false,
+      "hide_date" : false,
+      "display_cta" : true,
+      "cta_label" : "Read More"
+    }
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "featured_type" : "recent",
+    "pages" : [ ],
+    "layout" : {
+      "tags" : "single",
+      "hide_summary" : false,
+      "hide_author" : false,
+      "hide_date" : false,
+      "display_cta" : true,
+      "cta_label" : "Read More"
+    }
+  }
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : true,
+  "children" : [ {
+    "id" : "styles.module",
+    "name" : "module",
+    "display_width" : null,
+    "label" : "Module",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.module.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode?",
+      "help_text" : "Check this if the text appears against a dark background.",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : true
+    }, {
+      "id" : "79c78014-7f9f-f396-c801-0367f2d5f664",
+      "name" : "max_width",
+      "display_width" : null,
+      "label" : "Max Width of Content",
+      "required" : false,
+      "locked" : false,
+      "display" : "text",
+      "step" : 1,
+      "suffix" : "px",
+      "type" : "number",
+      "default" : 840
+    }, {
+      "id" : "93e73917-1379-5a35-60a6-61ef69141698",
+      "name" : "bg_image",
+      "display_width" : null,
+      "label" : "Background Image",
+      "required" : false,
+      "locked" : false,
+      "type" : "backgroundimage",
+      "default" : {
+        "background_position" : "MIDDLE_CENTER",
+        "background_size" : "cover",
+        "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+      }
+    }, {
+      "id" : "8c4f0b94-90e6-1182-64c5-fb09df9fd92c",
+      "name" : "bg_color",
+      "display_width" : null,
+      "label" : "Background Overlay Color",
+      "required" : false,
+      "locked" : false,
+      "type" : "color",
+      "default" : {
+        "color" : "#000000",
+        "opacity" : 70
+      }
+    }, {
+      "id" : "50741922-69ba-9029-45a7-adfdb22806eb",
+      "name" : "padding",
+      "display_width" : null,
+      "label" : "Padding",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "6ba85386-57d4-4a3a-7a09-3fbdd34f3201",
+        "name" : "desktop",
+        "display_width" : null,
+        "label" : "Desktop",
+        "required" : false,
+        "locked" : false,
+        "type" : "spacing",
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 270,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 90,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      }, {
+        "id" : "d2da6a7f-38eb-266f-f2ef-1f3f7e1a1fdf",
+        "name" : "mobile",
+        "display_width" : null,
+        "label" : "Mobile",
+        "required" : false,
+        "locked" : false,
+        "type" : "spacing",
+        "default" : {
+          "padding" : {
+            "top" : {
+              "value" : 70,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 70,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 270,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 90,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 70,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 70,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : true,
+      "max_width" : 840,
+      "bg_image" : {
+        "background_position" : "MIDDLE_CENTER",
+        "background_size" : "cover",
+        "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+      },
+      "bg_color" : {
+        "color" : "#000000",
+        "opacity" : 70
+      },
+      "padding" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 270,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 90,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 70,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 70,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      }
+    }
+  }, {
+    "id" : "bacb39c8-9065-c8ce-ac21-310684d351d3",
+    "name" : "featured_post",
+    "display_width" : null,
+    "label" : "Featured Post",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "e0d4c4ff-9b70-8345-012a-c835b9ccb5ed",
+      "name" : "max_char",
+      "display_width" : null,
+      "label" : "Max Character Count for Summary",
+      "required" : false,
+      "locked" : false,
+      "display" : "text",
+      "min" : 50,
+      "max" : 1000,
+      "step" : 1,
+      "type" : "number",
+      "default" : 150
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "max_char" : 150
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "module" : {
+      "dark_mode" : true,
+      "max_width" : 840,
+      "bg_image" : {
+        "background_position" : "MIDDLE_CENTER",
+        "background_size" : "cover",
+        "src" : "{{ get_asset_url('../../assets/images/testimony-bkgrd.jpg') }}"
+      },
+      "bg_color" : {
+        "color" : "#000000",
+        "opacity" : 70
+      },
+      "padding" : {
+        "desktop" : {
+          "padding" : {
+            "top" : {
+              "value" : 270,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 90,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        },
+        "mobile" : {
+          "padding" : {
+            "top" : {
+              "value" : 70,
+              "units" : "px"
+            },
+            "bottom" : {
+              "value" : 70,
+              "units" : "px"
+            },
+            "left" : {
+              "value" : null,
+              "units" : null
+            },
+            "right" : {
+              "value" : null,
+              "units" : null
+            }
+          }
+        }
+      }
+    },
+    "featured_post" : {
+      "max_char" : 150
+    }
+  }
+}, {
+  "id" : "6e2d5b3b-183f-4d44-bae9-847ff656a247",
+  "name" : "custom_text",
+  "display_width" : null,
+  "label" : "Custom Text",
+  "required" : false,
+  "locked" : false,
+  "visibility" : {
+    "controlling_field" : "39f91d20-26d6-e72e-1113-937efd4a5040",
+    "controlling_value_regex" : "custom",
+    "operator" : "EQUAL",
+    "access" : null,
+    "hidden_subfields" : null
+  },
+  "type" : "richtext",
+  "default" : "<h1>Custom Bussin' News</h1>\n<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ac orci non dolor pretium blandit. Sed luctus neque tortor, quis facilisis nibh dictum at. Nulla scelerisque eget lorem non cursus.</p>"
+} ]

@@ -1,0 +1,9 @@
+{
+  "global" : false,
+  "inline_help_text" : "Blog listing hero section that provides an option to display blog info or a featured post.",
+  "icon" : "../../../assets/icons/modules/blog-featured-posts.svg",
+  "host_template_types" : [ "BLOG_LISTING" ],
+  "module_id" : 82019558954,
+  "label" : "Blog Featured Posts Hero",
+  "is_available_for_new_content" : true
+}

@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.blog-hero{position:relative}.blog-hero a:not(.button){background-image:none}.blog-hero .container{position:relative}.blog-hero .container__inner *{margin-top:0}.blog-hero .container__inner *+*{margin-top:40px}.blog-hero__background{display:block;position:absolute;width:100%;height:100%;top:0;left:0;right:0;bottom:0}.blog-hero__background--featured{background-size:cover;background-position:center center}.blog-hero__background span{position:absolute;width:100%;height:100%;top:0;left:0;right:0;bottom:0}.blog-hero .featured-resource__tag.eyebrow{font-size:13px;font-weight:200}.blog-hero .featured-resource__summary{font-size:.8em}.blog-hero .featured-resource__meta{font-size:18px;line-height:1.75;font-weight:200}.blog-hero .featured-resource__meta p{margin:0}.blog-hero .featured-resource *+*{margin-top:40px}

@@ -1,0 +1,373 @@
+[ {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "7c7b41ea-57ce-7c22-5e41-7af9cc627727",
+    "name" : "module",
+    "display_width" : null,
+    "label" : "Module",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.text.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode?",
+      "help_text" : "Check this if the text appears against a dark background.",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : false
+    }
+  }, {
+    "id" : "48b3037c-02bf-5e2c-bf55-2dad3e846fc2",
+    "name" : "layout",
+    "display_width" : null,
+    "label" : "Layout",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "4afc8dc6-7091-bba1-6463-0a7d21ba87b1",
+      "name" : "items_per_row",
+      "display_width" : null,
+      "label" : "Items Per Row",
+      "required" : false,
+      "locked" : false,
+      "display" : "radio",
+      "choices" : [ [ "1", "One" ], [ "2", "Two" ], [ "3", "Three" ], [ "4", "Four" ] ],
+      "type" : "choice",
+      "default" : "2"
+    }, {
+      "id" : "c9536fb5-1ddf-30f7-3c2c-0f639f3707a8",
+      "name" : "horizontal_gutter",
+      "display_width" : null,
+      "label" : "Horizontal Gutter",
+      "required" : false,
+      "locked" : false,
+      "display" : "text",
+      "step" : 1,
+      "suffix" : "px",
+      "type" : "number",
+      "default" : 30
+    }, {
+      "id" : "35889376-2f85-8437-6452-d062d21698fa",
+      "name" : "vertical_gutter",
+      "display_width" : null,
+      "label" : "Vertical Gutter",
+      "required" : false,
+      "locked" : false,
+      "display" : "text",
+      "step" : 1,
+      "suffix" : "px",
+      "type" : "number",
+      "default" : 50
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "items_per_row" : "2",
+      "horizontal_gutter" : 30,
+      "vertical_gutter" : 50
+    }
+  }, {
+    "id" : "styles.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "677fa8db-732f-8e86-2d1f-f73438eeebc7",
+      "name" : "section_heading_level",
+      "display_width" : null,
+      "label" : "Section Heading Level",
+      "required" : false,
+      "locked" : false,
+      "display" : "radio",
+      "choices" : [ [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ] ],
+      "type" : "choice",
+      "default" : "h2"
+    }, {
+      "id" : "bcbf8ebb-28f4-faf8-9b48-c623235c1cd5",
+      "name" : "item_heading_level",
+      "display_width" : null,
+      "label" : "Item Heading Level",
+      "required" : false,
+      "locked" : false,
+      "display" : "radio",
+      "choices" : [ [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ] ],
+      "type" : "choice",
+      "default" : "h3"
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "section_heading_level" : "h2",
+      "item_heading_level" : "h3"
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "module" : {
+      "dark_mode" : false
+    },
+    "layout" : {
+      "items_per_row" : "2",
+      "horizontal_gutter" : 30,
+      "vertical_gutter" : 50
+    },
+    "text" : {
+      "section_heading_level" : "h2",
+      "item_heading_level" : "h3"
+    }
+  }
+}, {
+  "id" : "6a4596d1-599c-ca5c-70a4-b4fa0ca3abbf",
+  "name" : "menu_sections",
+  "display_width" : null,
+  "label" : "Sections",
+  "required" : false,
+  "locked" : false,
+  "occurrence" : {
+    "min" : null,
+    "max" : null,
+    "sorting_label_field" : "4967f793-61d5-a118-c10e-dc5f10132aae",
+    "default" : 4
+  },
+  "children" : [ {
+    "id" : "4967f793-61d5-a118-c10e-dc5f10132aae",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Starters"
+  }, {
+    "id" : "dc603882-ac88-1a77-e80a-355888ea7b73",
+    "name" : "menu_section_id",
+    "display_width" : null,
+    "label" : "ID",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "starters"
+  }, {
+    "id" : "742c6a5e-9b1b-72ce-31ed-284f28cf795f",
+    "name" : "items",
+    "display_width" : null,
+    "label" : "Items",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : 1,
+      "max" : null,
+      "sorting_label_field" : null,
+      "default" : 6
+    },
+    "children" : [ {
+      "id" : "515ae9ec-fb25-6e4a-bed0-dcb4081195b1",
+      "name" : "item_label",
+      "display_width" : null,
+      "label" : "Label",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text",
+      "default" : "Menu Item"
+    }, {
+      "id" : "6bef7da8-6411-3f44-5beb-0ba2ac97b960",
+      "name" : "description",
+      "display_width" : null,
+      "label" : "Description",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text",
+      "default" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut"
+    }, {
+      "id" : "541704ee-1361-5788-fcea-56fddc6c09be",
+      "name" : "price",
+      "display_width" : null,
+      "label" : "Price",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text",
+      "default" : "$8"
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "type" : "group",
+    "default" : [ {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    } ]
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : [ {
+    "heading" : "Starters",
+    "menu_section_id" : "starters",
+    "items" : [ {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    } ]
+  }, {
+    "heading" : "Starters",
+    "menu_section_id" : "starters",
+    "items" : [ {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    } ]
+  }, {
+    "heading" : "Starters",
+    "menu_section_id" : "starters",
+    "items" : [ {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    } ]
+  }, {
+    "heading" : "Starters",
+    "menu_section_id" : "starters",
+    "items" : [ {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    }, {
+      "item_label" : "Menu Item",
+      "description" : "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut",
+      "price" : "$8"
+    } ]
+  } ]
+} ]

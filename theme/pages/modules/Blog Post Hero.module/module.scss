@@ -1,0 +1,78 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/utility";
+
+.hero-blog-post {
+  $block: &;
+
+  &__content,
+  &__media {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__content {
+    width: 90%;
+    max-width: var(--max-width);
+
+    .eyebrow {
+      margin: 0 0 2rem;
+
+      a {
+          color: var(--base-color);
+
+        @include hover-state {
+          color: var(--accent-color);
+        }
+      }
+    }
+
+    p {
+      margin: 2rem 0 0;
+      font-size: 0.85em;
+      line-height: 1.25;
+      font-weight: 300;
+      
+    }
+  }
+
+  &__media {
+    margin-top: 3em;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__back {
+    font-size: 0.6em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.95px;
+    display: inline-block;
+    margin-bottom: 2rem;
+
+    &.button--link {
+      padding: 2.5px 0;
+
+      &::after {
+        width: 100%;
+        left: 0;
+        right: 0;
+      }
+
+      &:focus,
+      &:focus-visible {
+        outline: none;
+      }
+    }
+
+    &::before {
+      content: "\2039";
+      margin-right: 3px;
+    }
+  }
+}

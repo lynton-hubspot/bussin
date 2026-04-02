@@ -1,0 +1,877 @@
+[ {
+  "id" : "section_id",
+  "name" : "section_id",
+  "display_width" : null,
+  "label" : "Module ID",
+  "help_text" : "This specifies an anchor that can be targeted with a URL hash. Must be unique per module.",
+  "required" : false,
+  "locked" : false,
+  "validation_regex" : "[^\\s]+",
+  "visibility" : {
+    "controlling_field" : "recent_posts",
+    "controlling_value_regex" : "false",
+    "operator" : "EQUAL",
+    "access" : null,
+    "hidden_subfields" : null
+  },
+  "allow_new_line" : false,
+  "show_emoji_picker" : false,
+  "type" : "text",
+  "default" : ""
+}, {
+  "id" : "heading",
+  "name" : "heading",
+  "display_width" : null,
+  "label" : "Heading",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "heading.eyebrow",
+    "name" : "eyebrow",
+    "display_width" : null,
+    "label" : "Eyebrow",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : ""
+  }, {
+    "id" : "heading.heading",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : true,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "Latest News & Events"
+  }, {
+    "id" : "heading.heading_level",
+    "name" : "heading_level",
+    "display_width" : null,
+    "label" : "Heading Level",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "h1", "H1" ], [ "h2", "H2" ], [ "h3", "H3" ], [ "h4", "H4" ], [ "h5", "H5" ], [ "h6", "H6" ] ],
+    "type" : "choice",
+    "default" : "h2"
+  }, {
+    "id" : "heading.subheading",
+    "name" : "subheading",
+    "display_width" : null,
+    "label" : "Sub-Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "placeholder" : "",
+    "allow_new_line" : true,
+    "show_emoji_picker" : false,
+    "type" : "text"
+  }, {
+    "id" : "heading.text",
+    "name" : "text",
+    "display_width" : null,
+    "label" : "Text",
+    "required" : false,
+    "locked" : false,
+    "type" : "richtext"
+  }, {
+    "id" : "add_cta",
+    "name" : "add_cta",
+    "display_width" : null,
+    "label" : "Add CTA",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : false
+  }, {
+    "id" : "heading.cta",
+    "name" : "cta",
+    "display_width" : null,
+    "label" : "CTA",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : null,
+      "max" : 2,
+      "sorting_label_field" : null,
+      "default" : 1
+    },
+    "visibility" : {
+      "controlling_field" : "add_cta",
+      "controlling_value_regex" : "true",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "children" : [ {
+      "id" : "heading.cta.color",
+      "name" : "color",
+      "display_width" : null,
+      "label" : "Color",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "primary", "Primary" ], [ "secondary", "Secondary" ], [ "text-link", "Text Link" ] ],
+      "type" : "choice",
+      "default" : "secondary"
+    }, {
+      "id" : "heading.cta.text",
+      "name" : "text",
+      "display_width" : null,
+      "label" : "Text",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "validation_regex" : "",
+      "placeholder" : "",
+      "allow_new_line" : false,
+      "show_emoji_picker" : false,
+      "type" : "text",
+      "default" : "Take me to the blog"
+    }, {
+      "id" : "heading.cta.link",
+      "name" : "link",
+      "display_width" : null,
+      "label" : "Link",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "supported_types" : [ "EXTERNAL", "CONTENT", "FILE", "EMAIL_ADDRESS", "BLOG" ],
+      "show_advanced_rel_options" : false,
+      "type" : "link",
+      "default" : {
+        "url" : {
+          "content_id" : null,
+          "type" : "EXTERNAL",
+          "href" : "https://www.example.com"
+        },
+        "open_in_new_tab" : false,
+        "no_follow" : false
+      }
+    } ],
+    "tab" : "CONTENT",
+    "expanded" : false,
+    "type" : "group",
+    "default" : [ {
+      "color" : "secondary",
+      "text" : "Take me to the blog",
+      "link" : {
+        "url" : {
+          "href" : "https://www.example.com"
+        }
+      }
+    } ]
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "eyebrow" : "Our Latest",
+    "heading" : "Blog Articles",
+    "heading_level" : "h2",
+    "add_cta" : false,
+    "cta" : [ {
+      "color" : "secondary",
+      "text" : "Take me to the blog",
+      "link" : {
+        "url" : {
+          "href" : "https://www.example.com"
+        }
+      }
+    } ]
+  }
+}, {
+  "id" : "posts",
+  "name" : "posts",
+  "display_width" : null,
+  "label" : "Posts",
+  "help_text" : "",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "recent_posts",
+    "name" : "recent_posts",
+    "display_width" : null,
+    "label" : "Show most recent posts",
+    "help_text" : "",
+    "inline_help_text" : "Check this to show your most recent posts instead of related posts",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : false
+  }, {
+    "id" : "posts.blogs",
+    "name" : "blogs",
+    "display_width" : null,
+    "label" : "Blogs",
+    "help_text" : "",
+    "inline_help_text" : "Blogs to pull posts from if not pulling from the default blog.",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : null,
+      "max" : null,
+      "sorting_label_field" : null,
+      "default" : null
+    },
+    "visibility" : {
+      "controlling_field" : "recent_posts",
+      "controlling_value_regex" : "false",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "placeholder" : "",
+    "type" : "blog"
+  }, {
+    "id" : "posts.blog",
+    "name" : "blog",
+    "display_width" : null,
+    "label" : "Blog",
+    "help_text" : "",
+    "inline_help_text" : "Blog to pull posts from if not pulling from the default blog.",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "recent_posts",
+      "controlling_value_regex" : "true",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "placeholder" : "",
+    "type" : "blog"
+  }, {
+    "id" : "posts.blog_tags",
+    "name" : "blog_tags",
+    "display_width" : null,
+    "label" : "Blog Tags",
+    "help_text" : "",
+    "inline_help_text" : "Blog tags that should take precedence in the algorithm",
+    "required" : false,
+    "locked" : false,
+    "occurrence" : {
+      "min" : null,
+      "max" : null,
+      "sorting_label_field" : null,
+      "default" : null
+    },
+    "visibility" : {
+      "controlling_field" : "recent_posts",
+      "controlling_value_regex" : "false",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "placeholder" : "",
+    "tag_value" : "SLUG",
+    "type" : "tag"
+  }, {
+    "id" : "posts.start_date",
+    "name" : "start_date",
+    "display_width" : null,
+    "label" : "Start Date",
+    "help_text" : "",
+    "inline_help_text" : "Only show posts posted after this date",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "recent_posts",
+      "controlling_value_regex" : "false",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "type" : "date"
+  }, {
+    "id" : "posts.end_date",
+    "name" : "end_date",
+    "display_width" : null,
+    "label" : "End Date",
+    "help_text" : "",
+    "inline_help_text" : "Only show posts posted before this date",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "recent_posts",
+      "controlling_value_regex" : "false",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "type" : "date"
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "recent_posts" : false
+  }
+}, {
+  "id" : "layout",
+  "name" : "layout",
+  "display_width" : null,
+  "label" : "Layout",
+  "help_text" : "Change number of posts to show and whether or not to show thumbnail, date, tag, and/or summary.",
+  "inline_help_text" : "",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "layout.limit",
+    "name" : "limit",
+    "display_width" : null,
+    "label" : "Number of posts to show",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : true,
+    "locked" : false,
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "default" : 3
+  }, {
+    "id" : "layout.show_thumbnail",
+    "name" : "show_thumbnail",
+    "display_width" : null,
+    "label" : "Show Thumbnail",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : true
+  }, {
+    "id" : "show_date",
+    "name" : "show_date",
+    "display_width" : null,
+    "label" : "Show Date",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : false
+  }, {
+    "id" : "layout.date_format",
+    "name" : "date_format",
+    "display_width" : null,
+    "label" : "Date Format",
+    "help_text" : "See https://developers.hubspot.com/docs/cms/hubl/filters#widget_1582313600888 for a list of formatting parameters",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "validation_regex" : "",
+    "visibility" : {
+      "controlling_field" : "show_date",
+      "controlling_value_regex" : "true",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "placeholder" : "",
+    "allow_new_line" : false,
+    "show_emoji_picker" : false,
+    "type" : "text",
+    "default" : "%B %e, %Y"
+  }, {
+    "id" : "layout.show_tag",
+    "name" : "show_tag",
+    "display_width" : null,
+    "label" : "Show Tag",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : true
+  }, {
+    "id" : "show_summary",
+    "name" : "show_summary",
+    "display_width" : null,
+    "label" : "Show Summary",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "display" : "checkbox",
+    "type" : "boolean",
+    "default" : false
+  }, {
+    "id" : "summary_type",
+    "name" : "summary_type",
+    "display_width" : null,
+    "label" : "Summary Type",
+    "help_text" : "",
+    "inline_help_text" : "Where you want the summary text to be pulled from",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "show_summary",
+      "controlling_value_regex" : "true",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "display" : "select",
+    "placeholder" : "",
+    "choices" : [ [ "summary", "Summary" ], [ "body", "Body" ], [ "meta", "Meta Desription" ] ],
+    "type" : "choice",
+    "default" : "meta"
+  }, {
+    "id" : "layout.summary_words",
+    "name" : "summary_words",
+    "display_width" : null,
+    "label" : "Summary Max Word Count",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "visibility" : {
+      "controlling_field" : "show_summary",
+      "controlling_value_regex" : "true",
+      "operator" : "EQUAL",
+      "access" : null,
+      "hidden_subfields" : null
+    },
+    "display" : "text",
+    "step" : 1,
+    "type" : "number",
+    "default" : 100
+  } ],
+  "tab" : "CONTENT",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "limit" : 3,
+    "show_thumbnail" : true,
+    "show_date" : false,
+    "date_format" : "%B %e, %Y",
+    "show_tag" : true,
+    "show_summary" : false,
+    "summary_type" : "meta",
+    "summary_words" : 100
+  }
+}, {
+  "id" : "styles",
+  "name" : "styles",
+  "display_width" : null,
+  "label" : "Styles",
+  "required" : false,
+  "locked" : false,
+  "children" : [ {
+    "id" : "styles.heading",
+    "name" : "heading",
+    "display_width" : null,
+    "label" : "Heading",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.heading.dark_mode",
+      "name" : "dark_mode",
+      "display_width" : null,
+      "label" : "Dark Mode?",
+      "inline_help_text" : "Check this if the text appears against a dark background.",
+      "required" : false,
+      "locked" : false,
+      "display" : "checkbox",
+      "type" : "boolean",
+      "default" : false
+    }, {
+      "id" : "styles.heading.alignment",
+      "name" : "alignment",
+      "display_width" : null,
+      "label" : "Text Alignment",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "display" : "select",
+      "placeholder" : "",
+      "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+      "type" : "choice",
+      "default" : "center"
+    }, {
+      "id" : "styles.heading.bottom_border",
+      "name" : "bottom_border",
+      "display_width" : null,
+      "label" : "Bottom Border",
+      "required" : false,
+      "locked" : false,
+      "allow_custom_border_sides" : false,
+      "type" : "border",
+      "default" : {
+        "top" : {
+          "style" : "none"
+        },
+        "bottom" : {
+          "style" : "none"
+        },
+        "left" : {
+          "style" : "none"
+        },
+        "right" : {
+          "style" : "none"
+        }
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "dark_mode" : false,
+      "alignment" : "center",
+      "bottom_border" : {
+        "top" : {
+          "style" : "none"
+        },
+        "bottom" : {
+          "style" : "none"
+        },
+        "left" : {
+          "style" : "none"
+        },
+        "right" : {
+          "style" : "none"
+        }
+      }
+    }
+  }, {
+    "id" : "styles.posts",
+    "name" : "posts",
+    "display_width" : null,
+    "label" : "Posts",
+    "help_text" : "",
+    "inline_help_text" : "",
+    "required" : false,
+    "locked" : false,
+    "children" : [ {
+      "id" : "styles.posts.bg_color",
+      "name" : "bg_color",
+      "display_width" : null,
+      "label" : "Background Color",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "type" : "color",
+      "default" : {
+        "color" : null,
+        "opacity" : 100
+      }
+    }, {
+      "id" : "styles.posts.image",
+      "name" : "image",
+      "display_width" : null,
+      "label" : "Image",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "styles.posts.image.aspect_ratio",
+        "name" : "aspect_ratio",
+        "display_width" : null,
+        "label" : "Aspect Ratio",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "display" : "select",
+        "placeholder" : "",
+        "choices" : [ [ "1/1", "1:1" ], [ "3/2", "3:2" ], [ "4/2", "4:2" ], [ "5/4", "5:4" ], [ "4/5", "4:5" ], [ "2/3", "2:3" ] ],
+        "type" : "choice",
+        "default" : "1/1"
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "aspect_ratio" : "1/1"
+      }
+    }, {
+      "id" : "styles.posts.text",
+      "name" : "text",
+      "display_width" : null,
+      "label" : "Text",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "styles.posts.text.dark_mode",
+        "name" : "dark_mode",
+        "display_width" : null,
+        "label" : "Dark Mode?",
+        "inline_help_text" : "Check this if the text appears against a dark background.",
+        "required" : false,
+        "locked" : false,
+        "display" : "checkbox",
+        "type" : "boolean",
+        "default" : false
+      }, {
+        "id" : "styles.posts.text.alignment",
+        "name" : "alignment",
+        "display_width" : null,
+        "label" : "Text Alignment",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "display" : "select",
+        "placeholder" : "",
+        "choices" : [ [ "left", "Left" ], [ "center", "Center" ], [ "right", "Right" ] ],
+        "type" : "choice",
+        "default" : "left"
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "dark_mode" : false,
+        "alignment" : "left"
+      }
+    }, {
+      "id" : "styles.posts.border",
+      "name" : "border",
+      "display_width" : null,
+      "label" : "Border",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "styles.posts.border.style",
+        "name" : "style",
+        "display_width" : null,
+        "label" : "Style",
+        "required" : false,
+        "locked" : false,
+        "allow_custom_border_sides" : false,
+        "type" : "border",
+        "default" : { }
+      }, {
+        "id" : "styles.posts.border.radius",
+        "name" : "radius",
+        "display_width" : null,
+        "label" : "Radius",
+        "help_text" : "",
+        "inline_help_text" : "",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number"
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "style" : { }
+      }
+    }, {
+      "id" : "styles.posts.box_shadow",
+      "name" : "box_shadow",
+      "display_width" : null,
+      "label" : "Box Shadow",
+      "help_text" : "",
+      "inline_help_text" : "",
+      "required" : false,
+      "locked" : false,
+      "children" : [ {
+        "id" : "styles.posts.box_shadow.color",
+        "name" : "color",
+        "display_width" : null,
+        "label" : "Color",
+        "required" : false,
+        "locked" : false,
+        "type" : "color",
+        "default" : {
+          "color" : null,
+          "opacity" : 16
+        }
+      }, {
+        "id" : "styles.posts.box_shadow.offset_x",
+        "name" : "offset_x",
+        "display_width" : "half_width",
+        "label" : "Offset X",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "min" : 0,
+        "max" : 100,
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number",
+        "default" : 0
+      }, {
+        "id" : "styles.posts.box_shadow.offset_y",
+        "name" : "offset_y",
+        "display_width" : "half_width",
+        "label" : "Offset Y",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "min" : 0,
+        "max" : 100,
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number",
+        "default" : 0
+      }, {
+        "id" : "styles.posts.box_shadow.blur_radius",
+        "name" : "blur_radius",
+        "display_width" : "half_width",
+        "label" : "Blur Radius",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "min" : 0,
+        "max" : 100,
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number",
+        "default" : 0
+      }, {
+        "id" : "styles.posts.box_shadow.spread_radius",
+        "name" : "spread_radius",
+        "display_width" : "half_width",
+        "label" : "Spread Radius",
+        "required" : false,
+        "locked" : false,
+        "display" : "text",
+        "min" : 0,
+        "max" : 100,
+        "step" : 1,
+        "suffix" : "px",
+        "type" : "number",
+        "default" : 0
+      } ],
+      "tab" : "STYLE",
+      "expanded" : false,
+      "type" : "group",
+      "default" : {
+        "color" : {
+          "color" : null,
+          "opacity" : 16
+        },
+        "offset_x" : 0,
+        "offset_y" : 0,
+        "blur_radius" : 0,
+        "spread_radius" : 0
+      }
+    } ],
+    "tab" : "STYLE",
+    "expanded" : false,
+    "type" : "group",
+    "default" : {
+      "bg_color" : {
+        "color" : null,
+        "opacity" : 100
+      },
+      "image" : {
+        "aspect_ratio" : "1/1"
+      },
+      "text" : {
+        "dark_mode" : false,
+        "alignment" : "left"
+      },
+      "border" : {
+        "style" : { }
+      },
+      "box_shadow" : {
+        "color" : {
+          "color" : null,
+          "opacity" : 16
+        },
+        "offset_x" : 0,
+        "offset_y" : 0,
+        "blur_radius" : 0,
+        "spread_radius" : 0
+      }
+    }
+  } ],
+  "tab" : "STYLE",
+  "expanded" : false,
+  "type" : "group",
+  "default" : {
+    "heading" : {
+      "dark_mode" : false,
+      "alignment" : "center",
+      "bottom_border" : {
+        "top" : {
+          "style" : "none"
+        },
+        "bottom" : {
+          "style" : "none"
+        },
+        "left" : {
+          "style" : "none"
+        },
+        "right" : {
+          "style" : "none"
+        }
+      }
+    },
+    "posts" : {
+      "bg_color" : {
+        "color" : null,
+        "opacity" : 100
+      },
+      "image" : {
+        "aspect_ratio" : "1/1"
+      },
+      "text" : {
+        "dark_mode" : false,
+        "alignment" : "left"
+      },
+      "border" : {
+        "style" : { }
+      },
+      "box_shadow" : {
+        "color" : {
+          "color" : null,
+          "opacity" : 16
+        },
+        "offset_x" : 0,
+        "offset_y" : 0,
+        "blur_radius" : 0,
+        "spread_radius" : 0
+      }
+    }
+  }
+} ]
